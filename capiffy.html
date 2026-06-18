@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Capiffy — Prop Trading Firm | Funded Accounts up to $200K</title>
+<meta name="description" content="Capiffy is a prop trading firm with instant funding, crypto payouts and up to 80% profit split. Pass the evaluation, trade a funded account."/>
+<style>
+/* ============ CAPIFFY SHARED STYLES — VIBRANT EDITION ============ */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#080A12;--bg2:#0C0F1A;--bg3:#141926;--bg4:#1C2333;
+  --border:#272F42;--border2:#37425A;
+  --text:#EEF2FA;--text-dim:#9DAAC0;--text-faint:#697590;
+  /* Vibrant palette */
+  --gold:#FFB84D;--gold-dim:#E89B2E;--gold-bg:rgba(255,184,77,0.12);--gold-border:rgba(255,184,77,0.35);
+  --green:#2DE89B;--green-bg:rgba(45,232,155,0.12);--green-border:rgba(45,232,155,0.3);
+  --blue:#4D9FFF;--blue-bg:rgba(77,159,255,0.12);--blue-border:rgba(77,159,255,0.3);
+  --purple:#B57BFF;--purple-bg:rgba(181,123,255,0.12);--purple-border:rgba(181,123,255,0.3);
+  --amber:#FFA63D;--amber-bg:rgba(255,166,61,0.12);
+  --pink:#FF6BAE;--pink-bg:rgba(255,107,174,0.12);--pink-border:rgba(255,107,174,0.3);
+  --cyan:#2DE0E0;--cyan-bg:rgba(45,224,224,0.12);--cyan-border:rgba(45,224,224,0.3);
+  --red:#FF5B5B;--red-bg:rgba(255,91,91,0.12);
+  /* Rich gradients */
+  --grad-gold:linear-gradient(135deg,#FFD17D 0%,#FFB84D 50%,#E89B2E 100%);
+  --grad-hero:linear-gradient(120deg,#FFB84D 0%,#FF6BAE 40%,#B57BFF 70%,#4D9FFF 100%);
+  --grad-purple:linear-gradient(135deg,#C99BFF,#B57BFF 50%,#8B5CF6 100%);
+  --grad-green:linear-gradient(135deg,#5FFFB8,#2DE89B 50%,#10B981 100%);
+  --grad-blue:linear-gradient(135deg,#7DB8FF,#4D9FFF 50%,#2563EB 100%);
+  --grad-pink:linear-gradient(135deg,#FF9DCB,#FF6BAE 50%,#EC4899 100%);
+  --grad-cyan:linear-gradient(135deg,#5FF0F0,#2DE0E0 50%,#06B6D4 100%);
+  --grad-mesh:linear-gradient(120deg,#FFB84D,#B57BFF);
+}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,sans-serif;font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;letter-spacing:-0.011em;overflow-x:hidden;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;cursor:pointer;}
+.mono{font-family:'JetBrains Mono',monospace;}
+
+/* ===== AMBIENT BACKGROUND — multi-color glow orbs ===== */
+body::before{content:'';position:fixed;top:-200px;left:-100px;width:700px;height:700px;background:radial-gradient(circle,rgba(255,184,77,0.10) 0%,transparent 60%);pointer-events:none;z-index:0;animation:float1 20s ease-in-out infinite;}
+body::after{content:'';position:fixed;top:200px;right:-150px;width:600px;height:600px;background:radial-gradient(circle,rgba(181,123,255,0.10) 0%,transparent 60%);pointer-events:none;z-index:0;animation:float2 25s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:translate(0,0);}50%{transform:translate(80px,60px);}}
+@keyframes float2{0%,100%{transform:translate(0,0);}50%{transform:translate(-70px,40px);}}
+
+/* extra glow orb via fixed div option */
+.glow-orb{position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(60px);}
+
+/* ===== NAV ===== */
+nav{position:sticky;top:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;height:66px;background:rgba(8,10,18,0.8);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);}
+nav::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,184,77,0.4),rgba(181,123,255,0.4),transparent);}
+.nav-logo{display:flex;align-items:center;gap:9px;}
+.nav-logo-mark{width:32px;height:32px;border-radius:9px;background:var(--grad-gold);display:flex;align-items:center;justify-content:center;font-weight:900;color:#1A1206;font-size:17px;box-shadow:0 4px 16px rgba(255,184,77,0.45);}
+.nav-logo b{font-size:18px;font-weight:800;letter-spacing:-0.02em;color:var(--text);}
+.nav-links{display:flex;gap:0.3rem;list-style:none;}
+.nav-links a{font-size:13.5px;font-weight:500;color:var(--text-dim);padding:7px 14px;border-radius:9px;transition:all .18s;position:relative;}
+.nav-links a:hover{color:var(--text);background:var(--bg3);}
+.nav-links a.active{color:var(--gold);background:var(--gold-bg);box-shadow:inset 0 0 0 1px var(--gold-border);}
+.nav-actions{display:flex;gap:0.6rem;align-items:center;}
+.btn-ghost{font-size:13px;font-weight:600;color:var(--text-dim);padding:8px 16px;border:1px solid var(--border2);border-radius:10px;background:transparent;transition:all .18s;}
+.btn-ghost:hover{color:var(--text);border-color:var(--gold-border);background:var(--bg4);}
+.btn-gold{font-size:13px;font-weight:700;color:#1A1206;padding:9px 19px;border-radius:10px;background:var(--grad-gold);border:none;box-shadow:0 4px 16px rgba(255,184,77,0.35);transition:all .18s;}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,184,77,0.5);}
+.nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:24px;}
+
+@media(max-width:880px){
+  .nav-links{display:none;position:absolute;top:66px;left:0;right:0;flex-direction:column;background:var(--bg2);border-bottom:1px solid var(--border);padding:1rem;gap:0.25rem;}
+  .nav-links.open{display:flex;}
+  .nav-links a{padding:12px 14px;}
+  .nav-actions .btn-ghost{display:none;}
+  .nav-toggle{display:block;}
+}
+
+/* ===== TICKER ===== */
+.ticker{background:linear-gradient(90deg,var(--bg2),var(--bg3),var(--bg2));border-bottom:1px solid var(--border);height:36px;display:flex;align-items:center;overflow:hidden;position:relative;z-index:1;}
+.ticker-track{display:flex;gap:3rem;animation:ticker 40s linear infinite;white-space:nowrap;}
+.ticker-item{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-dim);display:flex;align-items:center;gap:5px;}
+.ticker-item .pr{color:var(--text);font-weight:600;}
+.up{color:var(--green);}
+.dn{color:var(--red);}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+
+/* ===== SECTIONS ===== */
+.wrap{position:relative;z-index:1;}
+section{padding:5.5rem 2.5rem;position:relative;}
+.inner{max-width:1140px;margin:0 auto;}
+.sec-eye{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold);background:var(--gold-bg);border:1px solid var(--gold-border);padding:6px 15px;border-radius:999px;margin-bottom:1.3rem;box-shadow:0 2px 12px rgba(255,184,77,0.15);}
+.sec-h{font-size:clamp(28px,4.5vw,46px);font-weight:300;letter-spacing:-1.3px;color:var(--text);margin-bottom:0.7rem;line-height:1.08;}
+.sec-h strong{font-weight:800;}
+.grad-text{background:var(--grad-hero);background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 6s linear infinite;}
+@keyframes shimmer{to{background-position:200% center;}}
+.sec-sub{font-size:15.5px;color:var(--text-dim);max-width:520px;line-height:1.7;}
+.sec-head{margin-bottom:3.5rem;}
+.sec-head.center{text-align:center;}
+.sec-head.center .sec-sub{margin-left:auto;margin-right:auto;}
+.alt-bg{background:linear-gradient(180deg,var(--bg2),rgba(12,15,26,0.6));position:relative;}
+.alt-bg::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent);}
+
+/* Page hero */
+.page-hero{padding:5rem 2.5rem 3rem;text-align:center;position:relative;}
+.page-hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(181,123,255,0.10),transparent 65%);pointer-events:none;}
+.page-hero h1{font-size:clamp(36px,6vw,62px);font-weight:300;letter-spacing:-2px;line-height:1.04;margin-bottom:1.2rem;position:relative;}
+.page-hero h1 strong{font-weight:800;}
+.page-hero p{font-size:16.5px;color:var(--text-dim);max-width:580px;margin:0 auto;line-height:1.7;position:relative;}
+.hero-chips{display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.8rem;position:relative;}
+.chip{font-size:12px;font-weight:600;padding:7px 15px;border-radius:999px;background:var(--bg3);border:1px solid var(--border);color:var(--text-dim);transition:all .18s;}
+.chip:hover{transform:translateY(-2px);}
+.chip.gold{background:var(--gold-bg);border-color:var(--gold-border);color:var(--gold);box-shadow:0 2px 12px rgba(255,184,77,0.2);}
+.chip.green{background:var(--green-bg);border-color:var(--green-border);color:var(--green);box-shadow:0 2px 12px rgba(45,232,155,0.2);}
+.chip.blue{background:var(--blue-bg);border-color:var(--blue-border);color:var(--blue);box-shadow:0 2px 12px rgba(77,159,255,0.2);}
+.chip.purple{background:var(--purple-bg);border-color:var(--purple-border);color:var(--purple);box-shadow:0 2px 12px rgba(181,123,255,0.2);}
+
+/* Buttons */
+.btn-lg{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:700;color:#1A1206;padding:15px 36px;border-radius:12px;background:var(--grad-gold);border:none;box-shadow:0 8px 28px rgba(255,184,77,0.4);transition:all .2s;position:relative;overflow:hidden;}
+.btn-lg::after{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4),transparent);transition:left .5s;}
+.btn-lg:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(255,184,77,0.55);}
+.btn-lg:hover::after{left:100%;}
+.btn-lg-ghost{display:inline-flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600;color:var(--text);padding:15px 32px;border-radius:12px;background:var(--bg3);border:1px solid var(--border2);transition:all .2s;}
+.btn-lg-ghost:hover{border-color:var(--gold-border);background:var(--bg4);transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.3);}
+
+/* ===== CARDS ===== */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.1rem;}
+.feat{background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--border);border-radius:16px;padding:1.7rem 1.4rem;transition:all .25s;position:relative;overflow:hidden;}
+.feat::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px;opacity:0;transition:opacity .25s;background:var(--grad-gold);}
+.feat:hover{border-color:var(--border2);transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,0.4);}
+.feat:hover::before{opacity:1;}
+.feat-ic{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:1.1rem;position:relative;}
+.feat-ic svg{width:21px;height:21px;fill:none;stroke-width:1.9;}
+.feat-ic.gold{background:var(--gold-bg);border:1px solid var(--gold-border);box-shadow:0 4px 16px rgba(255,184,77,0.2);}.feat-ic.gold svg{stroke:var(--gold);}
+.feat-ic.green{background:var(--green-bg);border:1px solid var(--green-border);box-shadow:0 4px 16px rgba(45,232,155,0.2);}.feat-ic.green svg{stroke:var(--green);}
+.feat-ic.blue{background:var(--blue-bg);border:1px solid var(--blue-border);box-shadow:0 4px 16px rgba(77,159,255,0.2);}.feat-ic.blue svg{stroke:var(--blue);}
+.feat-ic.purple{background:var(--purple-bg);border:1px solid var(--purple-border);box-shadow:0 4px 16px rgba(181,123,255,0.2);}.feat-ic.purple svg{stroke:var(--purple);}
+.feat-ic.pink{background:var(--pink-bg);border:1px solid var(--pink-border);box-shadow:0 4px 16px rgba(255,107,174,0.2);}.feat-ic.pink svg{stroke:var(--pink);}
+.feat-ic.cyan{background:var(--cyan-bg);border:1px solid var(--cyan-border);box-shadow:0 4px 16px rgba(45,224,224,0.2);}.feat-ic.cyan svg{stroke:var(--cyan);}
+.feat h3{font-size:14.5px;font-weight:700;color:var(--text);margin-bottom:0.45rem;}
+.feat p{font-size:12.5px;color:var(--text-dim);line-height:1.65;}
+
+/* ===== CTA SECTION ===== */
+.cta-sec{text-align:center;position:relative;overflow:hidden;}
+.cta-box{max-width:840px;margin:0 auto;background:linear-gradient(135deg,rgba(255,184,77,0.12),rgba(181,123,255,0.10),rgba(77,159,255,0.08));border:1px solid var(--gold-border);border-radius:28px;padding:4rem 2.5rem;position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+.cta-box::before{content:'';position:absolute;top:-120px;right:-120px;width:340px;height:340px;background:radial-gradient(circle,rgba(255,184,77,0.25),transparent 70%);}
+.cta-box::after{content:'';position:absolute;bottom:-120px;left:-120px;width:340px;height:340px;background:radial-gradient(circle,rgba(181,123,255,0.2),transparent 70%);}
+.cta-box h2{font-size:clamp(28px,5vw,48px);font-weight:300;letter-spacing:-1.5px;margin-bottom:1rem;position:relative;}
+.cta-box h2 strong{font-weight:800;}
+.cta-box p{font-size:15.5px;color:var(--text-dim);margin-bottom:2.2rem;position:relative;}
+
+/* ===== FOOTER ===== */
+footer{background:linear-gradient(180deg,var(--bg2),var(--bg));border-top:1px solid var(--border);padding:3.5rem 2.5rem 2rem;position:relative;z-index:1;}
+footer::before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,184,77,0.4),rgba(181,123,255,0.4),transparent);}
+.footer-grid{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:2rem;max-width:1140px;margin:0 auto;padding-bottom:2.5rem;border-bottom:1px solid var(--border);}
+.f-brand-logo{display:flex;align-items:center;gap:9px;margin-bottom:0.9rem;}
+.f-brand-logo .nav-logo-mark{width:30px;height:30px;font-size:16px;}
+.f-brand-logo b{font-size:17px;font-weight:800;}
+.f-brand p{font-size:12.5px;color:var(--text-faint);line-height:1.65;max-width:230px;}
+.f-social{display:flex;gap:0.6rem;margin-top:1.2rem;}
+.f-social a{width:36px;height:36px;border-radius:10px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .18s;}
+.f-social a:hover{background:var(--gold-bg);border-color:var(--gold-border);transform:translateY(-2px);box-shadow:0 4px 14px rgba(255,184,77,0.25);}
+.f-social svg{width:16px;height:16px;fill:var(--text-dim);}
+.f-social a:hover svg{fill:var(--gold);}
+.f-col h4{font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);margin-bottom:1rem;}
+.f-col a{display:block;font-size:13px;color:var(--text-dim);margin-bottom:0.5rem;transition:all .15s;}
+.f-col a:hover{color:var(--gold);padding-left:3px;}
+.footer-bottom{max-width:1140px;margin:2rem auto 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;align-items:center;}
+.footer-bottom p{font-size:11px;color:var(--text-faint);}
+.risk-note{font-size:11px;color:var(--text-faint);line-height:1.6;max-width:600px;margin:1.5rem auto 0;text-align:center;padding-top:1.5rem;border-top:1px solid var(--border);}
+
+@media(max-width:768px){
+  nav{padding:0 1.25rem;}
+  section{padding:3.5rem 1.25rem;}
+  .page-hero{padding:3rem 1.25rem 2rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:1.5rem;}
+  .cta-box{padding:2.5rem 1.5rem;}
+}
+
+</style>
+<style>
+
+.hero{padding:6.5rem 2.5rem 5rem;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:900px;height:600px;background:radial-gradient(ellipse,rgba(255,184,77,0.14) 0%,rgba(181,123,255,0.08) 40%,transparent 70%);pointer-events:none;animation:heroglow 8s ease-in-out infinite;}
+@keyframes heroglow{0%,100%{opacity:0.8;transform:translateX(-50%) scale(1);}50%{opacity:1;transform:translateX(-50%) scale(1.1);}}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--gold);background:var(--gold-bg);border:1px solid var(--gold-border);padding:7px 16px;border-radius:999px;margin-bottom:2rem;position:relative;box-shadow:0 4px 20px rgba(255,184,77,0.25);}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,184,77,0.6);}50%{opacity:.6;box-shadow:0 0 0 7px rgba(255,184,77,0);}}
+.hero h1{font-size:clamp(44px,7vw,82px);font-weight:300;line-height:1.02;letter-spacing:-3px;max-width:900px;margin:0 auto 1.4rem;position:relative;}
+.hero h1 strong{font-weight:800;}
+.hero-sub{font-size:17px;color:var(--text-dim);max-width:540px;margin:0 auto 2.5rem;line-height:1.75;position:relative;}
+.hero-btns{display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;position:relative;}
+.hero-kpis{display:grid;grid-template-columns:repeat(4,1fr);max-width:780px;margin:5rem auto 0;gap:1rem;position:relative;}
+.hero-kpi{background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--border);border-radius:18px;padding:1.7rem 1rem;text-align:center;transition:all .25s;position:relative;overflow:hidden;}
+.hero-kpi::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;opacity:0.8;}
+.hero-kpi:nth-child(1)::before{background:var(--grad-gold);}
+.hero-kpi:nth-child(2)::before{background:var(--grad-green);}
+.hero-kpi:nth-child(3)::before{background:var(--grad-blue);}
+.hero-kpi:nth-child(4)::before{background:var(--grad-purple);}
+.hero-kpi:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,0.4);}
+.hero-kpi .val{font-family:'JetBrains Mono',monospace;font-size:29px;font-weight:800;letter-spacing:-0.5px;}
+.hero-kpi:nth-child(1) .val{color:var(--gold);}
+.hero-kpi:nth-child(2) .val{color:var(--green);}
+.hero-kpi:nth-child(3) .val{color:var(--blue);}
+.hero-kpi:nth-child(4) .val{color:var(--purple);}
+.hero-kpi .lbl{font-size:11.5px;color:var(--text-faint);margin-top:5px;}
+@media(max-width:768px){.hero-kpis{grid-template-columns:repeat(2,1fr);}}
+
+/* program preview cards */
+.prog-preview{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;}
+.pp-card{background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--border);border-radius:20px;padding:1.8rem;transition:all .25s;position:relative;overflow:hidden;}
+.pp-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.45);}
+.pp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;}
+.pp-card::after{content:'';position:absolute;top:-60px;right:-60px;width:160px;height:160px;border-radius:50%;opacity:0;transition:opacity .3s;filter:blur(40px);}
+.pp-card:hover::after{opacity:0.5;}
+.pp-card.c1::before{background:var(--grad-blue);}
+.pp-card.c1::after{background:var(--blue);}
+.pp-card.c2::before{background:var(--grad-purple);}
+.pp-card.c2::after{background:var(--purple);}
+.pp-card.c3::before{background:var(--grad-gold);}
+.pp-card.c3::after{background:var(--gold);}
+.pp-card.c4::before{background:var(--grad-green);}
+.pp-card.c4::after{background:var(--green);}
+.pp-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:1rem;position:relative;}
+.pp-card.c1 .pp-tag{background:var(--blue-bg);color:var(--blue);box-shadow:0 2px 12px rgba(77,159,255,0.25);}
+.pp-card.c2 .pp-tag{background:var(--purple-bg);color:var(--purple);box-shadow:0 2px 12px rgba(181,123,255,0.25);}
+.pp-card.c3 .pp-tag{background:var(--gold-bg);color:var(--gold);box-shadow:0 2px 12px rgba(255,184,77,0.25);}
+.pp-card.c4 .pp-tag{background:var(--green-bg);color:var(--green);box-shadow:0 2px 12px rgba(45,232,155,0.25);}
+.pp-card h3{font-size:19px;font-weight:800;margin-bottom:0.3rem;position:relative;}
+.pp-desc{font-size:12.5px;color:var(--text-dim);margin-bottom:1.3rem;line-height:1.6;min-height:38px;position:relative;}
+.pp-price{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--text-faint);margin-bottom:1.3rem;position:relative;}
+.pp-price b{font-size:25px;color:var(--text);font-weight:800;}
+.pp-rules{list-style:none;margin-bottom:1.5rem;position:relative;}
+.pp-rules li{font-size:12.5px;color:var(--text-dim);padding:5px 0;display:flex;justify-content:space-between;border-bottom:1px solid var(--border);}
+.pp-rules li:last-child{border:none;}
+.pp-rules .v{color:var(--text);font-weight:600;font-family:'JetBrains Mono',monospace;font-size:12px;}
+.pp-btn{display:block;text-align:center;width:100%;padding:11px;border-radius:10px;font-size:13px;font-weight:700;border:1px solid var(--border2);background:transparent;color:var(--text);transition:all .18s;position:relative;}
+.pp-card.c1 .pp-btn:hover{background:var(--blue-bg);border-color:var(--blue-border);color:var(--blue);}
+.pp-card.c2 .pp-btn:hover{background:var(--purple-bg);border-color:var(--purple-border);color:var(--purple);}
+.pp-card.c3 .pp-btn:hover{background:var(--gold-bg);border-color:var(--gold-border);color:var(--gold);}
+.pp-card.c4 .pp-btn:hover{background:var(--green-bg);border-color:var(--green-border);color:var(--green);}
+
+/* certs */
+.cert-wrap{overflow:hidden;position:relative;}
+.cert-wrap::before,.cert-wrap::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none;}
+.cert-wrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent);}
+.cert-wrap::after{right:0;background:linear-gradient(270deg,var(--bg),transparent);}
+.cert-track{display:flex;gap:1rem;animation:scrollc 38s linear infinite;width:max-content;}
+.cert-track:hover{animation-play-state:paused;}
+@keyframes scrollc{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.cert{background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--border);border-radius:16px;padding:1.3rem 1.5rem;min-width:210px;flex-shrink:0;transition:all .2s;}
+.cert:hover{border-color:var(--gold-border);transform:translateY(-3px);}
+.cert-type{font-size:9.5px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:0.5rem;}
+.cert-name{font-size:13.5px;font-weight:600;margin-bottom:0.2rem;}
+.cert-amt{font-family:'JetBrains Mono',monospace;font-size:25px;font-weight:800;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.cert-id{font-size:10px;color:var(--text-faint);margin-top:0.5rem;font-family:'JetBrains Mono',monospace;}
+.cert-badge{display:inline-block;font-size:9.5px;font-weight:700;margin-top:0.6rem;padding:3px 9px;border-radius:999px;}
+.cert-badge.payout{background:var(--green-bg);color:var(--green);}
+.cert-badge.funded{background:var(--gold-bg);color:var(--gold);}
+
+/* steps mini */
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem;}
+.step3{background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--border);border-radius:20px;padding:2rem 1.7rem;position:relative;transition:all .25s;overflow:hidden;}
+.step3::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;opacity:0;transition:opacity .25s;}
+.step3:nth-child(1)::before{background:var(--grad-blue);}
+.step3:nth-child(2)::before{background:var(--grad-purple);}
+.step3:nth-child(3)::before{background:var(--grad-green);}
+.step3:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,0.4);}
+.step3:hover::before{opacity:1;}
+.step3-n{font-family:'JetBrains Mono',monospace;font-size:42px;font-weight:900;line-height:1;margin-bottom:1rem;}
+.step3:nth-child(1) .step3-n{background:var(--grad-blue);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.step3:nth-child(2) .step3-n{background:var(--grad-purple);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.step3:nth-child(3) .step3-n{background:var(--grad-green);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.step3 h3{font-size:17px;font-weight:700;margin-bottom:0.5rem;}
+.step3 p{font-size:13px;color:var(--text-dim);line-height:1.65;}
+
+
+.prog-tabs{display:flex;gap:5px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:5px;width:fit-content;margin:0 auto 3rem;flex-wrap:wrap;justify-content:center;}
+.prog-tab{font-size:13.5px;font-weight:600;color:var(--text-dim);padding:9px 22px;border-radius:8px;border:none;background:transparent;transition:all .15s;cursor:pointer;}
+.prog-tab.active{color:#1A1206;background:var(--grad-gold);box-shadow:0 4px 12px rgba(224,172,82,0.25);}
+.plans-wrap{display:none;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1.1rem;max-width:1140px;margin:0 auto;}
+.plans-wrap.show{display:grid;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.plan{background:var(--bg3);border:1px solid var(--border);border-radius:16px;padding:1.6rem 1.4rem;display:flex;flex-direction:column;transition:all .2s;position:relative;overflow:hidden;}
+.plan:hover{transform:translateY(-4px);border-color:var(--border2);}
+.plan.pop{border-color:var(--gold);background:linear-gradient(180deg,rgba(224,172,82,0.06),transparent);}
+.plan.pop::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad-gold);}
+.plan-badge{font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#1A1206;background:var(--grad-gold);padding:3px 11px;border-radius:999px;width:fit-content;margin-bottom:1rem;}
+.plan-size{font-size:11px;color:var(--text-faint);margin-bottom:0.3rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;}
+.plan-price{font-family:'JetBrains Mono',monospace;font-size:33px;font-weight:800;letter-spacing:-1px;line-height:1;}
+.plan-price sup{font-size:15px;vertical-align:super;color:var(--text-dim);font-weight:500;}
+.plan-acct{font-size:11.5px;color:var(--text-faint);margin:0.4rem 0 1.4rem;}
+.plan-rules{list-style:none;flex:1;}
+.plan-rules li{font-size:12px;color:var(--text-dim);padding:6px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;}
+.plan-rules li:last-child{border-bottom:none;}
+.plan-rules .rv{color:var(--text);font-weight:700;font-family:'JetBrains Mono',monospace;font-size:11.5px;}
+.plan-btn{margin-top:1.4rem;width:100%;padding:11px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;background:transparent;color:var(--text);border:1px solid var(--border2);}
+.plan.pop .plan-btn{background:var(--grad-gold);color:#1A1206;border:none;box-shadow:0 4px 12px rgba(224,172,82,0.25);}
+.plan-btn:hover{transform:translateY(-1px);opacity:.92;}
+
+/* compare table */
+.cmp-table{width:100%;border-collapse:collapse;background:var(--bg3);border:1px solid var(--border);border-radius:16px;overflow:hidden;}
+.cmp-table th,.cmp-table td{padding:15px 18px;text-align:left;font-size:13.5px;border-bottom:1px solid var(--border);}
+.cmp-table thead th{background:var(--bg4);font-weight:700;color:var(--text);font-size:13px;}
+.cmp-table thead th:first-child{color:var(--text-faint);font-weight:600;}
+.cmp-table tbody td:first-child{color:var(--text-dim);font-weight:500;}
+.cmp-table tbody td{color:var(--text);font-family:'JetBrains Mono',monospace;font-size:12.5px;}
+.cmp-table tbody tr:last-child td{border-bottom:none;}
+.cmp-table tbody tr:hover{background:var(--bg4);}
+.cmp-col-1{color:var(--blue)!important;}
+.cmp-col-2{color:var(--purple)!important;}
+.cmp-col-3{color:var(--amber)!important;}
+.cmp-col-4{color:var(--green)!important;}
+.cmp-scroll{overflow-x:auto;}
+
+
+.step-block{display:grid;grid-template-columns:80px 1fr;gap:1.8rem;margin-bottom:1.5rem;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:2.2rem;transition:all .2s;}
+.step-block:hover{border-color:var(--border2);}
+.step-big-n{font-family:'JetBrains Mono',monospace;font-size:54px;font-weight:800;line-height:1;}
+.step-block:nth-child(1) .step-big-n{background:var(--grad-blue);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.step-block:nth-child(2) .step-big-n{background:var(--grad-purple);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.step-block:nth-child(3) .step-big-n{background:var(--grad-green);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.step-block h2{font-size:23px;font-weight:700;margin-bottom:0.6rem;}
+.step-block>div>p{font-size:14px;color:var(--text-dim);line-height:1.7;margin-bottom:1.3rem;max-width:600px;}
+.step-list-title{font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-faint);margin-bottom:0.8rem;}
+.step-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.6rem;}
+.step-list li{font-size:13px;color:var(--text-dim);padding-left:1.5rem;position:relative;line-height:1.5;}
+.step-list li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700;}
+@media(max-width:640px){.step-block{grid-template-columns:1fr;gap:1rem;}.step-big-n{font-size:42px;}}
+
+/* comparison */
+.vs-table{max-width:760px;margin:0 auto;border:1px solid var(--border);border-radius:18px;overflow:hidden;}
+.vs-row{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border);}
+.vs-row:last-child{border-bottom:none;}
+.vs-cell{padding:16px 22px;font-size:13.5px;display:flex;align-items:center;gap:10px;}
+.vs-cell.them{color:var(--text-faint);background:var(--bg2);}
+.vs-cell.us{color:var(--text);background:var(--bg3);font-weight:500;}
+.vs-cell.them::before{content:'✕';color:var(--red);font-weight:700;flex-shrink:0;}
+.vs-cell.us::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;}
+.vs-head{display:grid;grid-template-columns:1fr 1fr;}
+.vs-head div{padding:14px 22px;font-size:12px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;}
+.vs-head .them-h{color:var(--text-faint);background:var(--bg2);}
+.vs-head .us-h{color:var(--gold);background:var(--gold-bg);}
+
+/* faq mini */
+.faq-mini{max-width:720px;margin:0 auto;}
+.faq-mini-item{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:1.4rem 1.6rem;margin-bottom:0.9rem;}
+.faq-mini-item h4{font-size:14.5px;font-weight:600;margin-bottom:0.5rem;color:var(--text);}
+.faq-mini-item p{font-size:13px;color:var(--text-dim);line-height:1.65;}
+
+
+.tier-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:1.5rem;max-width:1080px;margin:0 auto;align-items:start;}
+
+.tier{border-radius:24px;padding:2rem 1.6rem;position:relative;overflow:hidden;transition:all .3s;}
+
+/* Rising — bronze */
+.tier.bronze{background:radial-gradient(ellipse at top,rgba(205,127,50,0.14),var(--bg3) 60%);border:1px solid rgba(205,127,50,0.3);}
+.tier.bronze:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(205,127,50,0.15);}
+
+/* Elite — silver */
+.tier.silver{background:radial-gradient(ellipse at top,rgba(192,192,192,0.12),var(--bg3) 60%);border:1px solid rgba(192,192,192,0.28);}
+.tier.silver:hover{transform:translateY(-5px);box-shadow:0 24px 60px rgba(192,192,192,0.12);}
+
+/* Ambassador — gold, glowing */
+.tier.gold{background:radial-gradient(ellipse at top,rgba(255,184,77,0.18),rgba(255,184,77,0.04) 70%);border:2px solid var(--gold);box-shadow:0 0 40px rgba(255,184,77,0.25),inset 0 0 30px rgba(255,184,77,0.05);}
+.tier.gold:hover{transform:translateY(-5px);box-shadow:0 0 60px rgba(255,184,77,0.4),inset 0 0 30px rgba(255,184,77,0.08);}
+.tier.gold::before{content:'';position:absolute;top:-2px;left:50%;transform:translateX(-50%);width:60%;height:4px;background:var(--grad-gold);border-radius:0 0 6px 6px;box-shadow:0 0 16px rgba(255,184,77,0.8);}
+
+.tier-trophy{font-size:52px;text-align:center;margin-bottom:0.9rem;filter:drop-shadow(0 6px 14px rgba(0,0,0,0.4));line-height:1;}
+.tier-name{font-size:21px;font-weight:800;text-align:center;margin-bottom:1.6rem;letter-spacing:-0.3px;}
+.tier.bronze .tier-name{color:#fff;}
+.tier.silver .tier-name{color:#fff;}
+.tier.gold .tier-name{color:var(--gold);text-shadow:0 0 20px rgba(255,184,77,0.5);}
+
+/* info boxes inside card */
+.tier-box{border-radius:14px;padding:1.1rem 1rem;text-align:center;margin-bottom:0.8rem;}
+.tier.bronze .tier-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);}
+.tier.silver .tier-box{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);}
+.tier.gold .tier-box{background:rgba(255,184,77,0.06);border:1px solid rgba(255,184,77,0.18);}
+
+.tier-box-label{font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);margin-bottom:0.4rem;}
+.tier.gold .tier-box-label{color:rgba(255,184,77,0.7);}
+.tier-box-val{font-family:'JetBrains Mono',monospace;font-size:32px;font-weight:800;line-height:1;margin-bottom:0.35rem;}
+.tier.bronze .tier-box-val{color:#fff;}
+.tier.silver .tier-box-val{color:#fff;}
+.tier.gold .tier-box-val{color:var(--gold);}
+.tier-box-sub{font-size:11.5px;color:var(--text-faint);}
+.tier.gold .tier-box-sub{color:rgba(255,184,77,0.6);}
+
+.tier-box-val.sm{font-size:18px;font-weight:700;}
+
+/* Also included section */
+.tier-included-label{font-size:10.5px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-faint);text-align:center;margin:1.2rem 0 0.8rem;}
+.tier.gold .tier-included-label{color:rgba(255,184,77,0.7);}
+.tier-perk{border-radius:12px;padding:0.9rem 1rem;text-align:center;margin-bottom:0.7rem;}
+.tier.bronze .tier-perk,.tier.silver .tier-perk{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);}
+.tier.gold .tier-perk{background:rgba(255,184,77,0.08);border:1px solid rgba(255,184,77,0.2);}
+.tier-perk-val{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:800;margin-bottom:0.2rem;}
+.tier.bronze .tier-perk-val,.tier.silver .tier-perk-val{color:#fff;}
+.tier.gold .tier-perk-val{color:var(--gold);}
+.tier-perk-name{font-size:12.5px;font-weight:600;color:var(--text-dim);margin-bottom:0.15rem;}
+.tier-perk-desc{font-size:10.5px;color:var(--text-faint);}
+
+.tier-btn{width:100%;padding:13px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:1rem;border:none;}
+.tier.bronze .tier-btn{background:rgba(205,127,50,0.15);border:1px solid rgba(205,127,50,0.4);color:#E89B5C;}
+.tier.bronze .tier-btn:hover{background:rgba(205,127,50,0.25);}
+.tier.silver .tier-btn{background:rgba(192,192,192,0.12);border:1px solid rgba(192,192,192,0.35);color:#D8D8D8;}
+.tier.silver .tier-btn:hover{background:rgba(192,192,192,0.2);}
+.tier.gold .tier-btn{background:var(--grad-gold);color:#1A1206;box-shadow:0 6px 20px rgba(255,184,77,0.4);}
+.tier.gold .tier-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,184,77,0.55);}
+
+/* how it works steps */
+.how-aff{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;}
+.aff-step{background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--border);border-radius:16px;padding:1.8rem;transition:all .2s;}
+.aff-step:hover{transform:translateY(-3px);border-color:var(--border2);}
+.aff-step-n{width:38px;height:38px;border-radius:11px;background:var(--gold-bg);border:1px solid var(--gold-border);color:var(--gold);font-weight:800;font-family:'JetBrains Mono',monospace;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;}
+.aff-step h3{font-size:15px;font-weight:600;margin-bottom:0.4rem;}
+.aff-step p{font-size:13px;color:var(--text-dim);line-height:1.6;}
+
+
+.rule-tabs{display:flex;gap:5px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:5px;width:fit-content;margin:0 auto 3rem;flex-wrap:wrap;justify-content:center;}
+.rule-tab{font-size:13.5px;font-weight:600;color:var(--text-dim);padding:9px 22px;border-radius:8px;border:none;background:transparent;transition:all .15s;cursor:pointer;}
+.rule-tab.active{color:#1A1206;background:var(--grad-gold);box-shadow:0 4px 12px rgba(224,172,82,0.25);}
+
+.rule-content{display:none;max-width:880px;margin:0 auto;}
+.rule-content.show{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+.phase-card{background:var(--bg3);border:1px solid var(--border);border-radius:18px;padding:2rem;margin-bottom:1.4rem;}
+.phase-head{display:flex;align-items:center;gap:12px;margin-bottom:1.4rem;}
+.phase-tag{font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px;background:var(--blue-bg);color:var(--blue);}
+.phase-head h3{font-size:18px;font-weight:700;}
+.target-box{background:var(--bg4);border:1px solid var(--border);border-radius:14px;padding:1.5rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:1rem;}
+.target-box .tinfo h4{font-size:14px;font-weight:600;margin-bottom:0.3rem;}
+.target-box .tinfo p{font-size:12.5px;color:var(--text-dim);}
+.target-val{font-family:'JetBrains Mono',monospace;font-size:36px;font-weight:800;background:var(--grad-green);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.target-meta{font-size:11.5px;color:var(--text-faint);}
+.target-meta b{color:var(--text-dim);}
+
+.limit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1rem;}
+.limit-item{background:var(--bg4);border:1px solid var(--border);border-radius:12px;padding:1.3rem;}
+.limit-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.5rem;}
+.limit-name{font-size:13px;font-weight:600;}
+.limit-val{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--gold);}
+.limit-desc{font-size:11.5px;color:var(--text-faint);line-height:1.5;}
+
+.rule-badges{display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:1.3rem;}
+.rbadge{font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:999px;display:flex;align-items:center;gap:6px;}
+.rbadge.restrict{background:var(--red-bg);color:var(--red);}
+.rbadge.ok{background:var(--green-bg);color:var(--green);}
+.rbadge.info{background:var(--blue-bg);color:var(--blue);}
+
+.gen-rule{background:var(--bg3);border:1px solid var(--border);border-radius:14px;padding:1.5rem 1.7rem;margin-bottom:0.9rem;display:flex;gap:1.2rem;align-items:flex-start;}
+.gen-rule-ic{width:40px;height:40px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.gen-rule-ic svg{width:19px;height:19px;fill:none;stroke-width:1.9;}
+.gen-rule h4{font-size:14.5px;font-weight:600;margin-bottom:0.35rem;}
+.gen-rule p{font-size:13px;color:var(--text-dim);line-height:1.6;}
+.gen-rule .val-chip{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:var(--gold);margin-left:8px;}
+
+.sub-tabs{display:flex;gap:4px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:4px;width:fit-content;margin:0 auto 2rem;flex-wrap:wrap;justify-content:center;}
+.sub-tab{font-size:12.5px;font-weight:500;color:var(--text-dim);padding:7px 16px;border-radius:7px;border:none;background:transparent;cursor:pointer;transition:all .15s;}
+.sub-tab.active{background:var(--bg4);color:var(--text);border:1px solid var(--border2);}
+.sub-content{display:none;}
+.sub-content.show{display:block;}
+
+
+.faq-cats{display:flex;gap:5px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:5px;width:fit-content;margin:0 auto 3rem;flex-wrap:wrap;justify-content:center;}
+.faq-cat{font-size:13px;font-weight:600;color:var(--text-dim);padding:9px 18px;border-radius:8px;border:none;background:transparent;transition:all .15s;cursor:pointer;}
+.faq-cat.active{color:#1A1206;background:var(--grad-gold);box-shadow:0 4px 12px rgba(224,172,82,0.25);}
+
+.faq-section{display:none;max-width:780px;margin:0 auto;}
+.faq-section.show{display:block;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+.faq-item{background:var(--bg3);border:1px solid var(--border);border-radius:14px;margin-bottom:0.8rem;overflow:hidden;transition:all .2s;}
+.faq-item.open{border-color:var(--gold-border);}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:1.3rem 1.6rem;display:flex;justify-content:space-between;align-items:center;font-size:14.5px;font-weight:600;color:var(--text);gap:1rem;cursor:pointer;}
+.faq-q-ic{width:26px;height:26px;border-radius:7px;background:var(--gold-bg);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .25s;}
+.faq-q-ic svg{width:14px;height:14px;stroke:var(--gold);}
+.faq-item.open .faq-q-ic{transform:rotate(45deg);}
+.faq-a{font-size:13.5px;color:var(--text-dim);line-height:1.7;padding:0 1.6rem;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;}
+.faq-item.open .faq-a{max-height:400px;padding:0 1.6rem 1.4rem;}
+
+
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;max-width:980px;margin:0 auto;}
+.contact-card{background:var(--bg3);border:1px solid var(--border);border-radius:18px;padding:2rem;transition:all .2s;}
+.contact-card:hover{transform:translateY(-4px);border-color:var(--border2);}
+.cc-ic{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:1.2rem;}
+.cc-ic svg{width:23px;height:23px;fill:none;stroke-width:1.8;}
+.cc-ic.gold{background:var(--gold-bg);border:1px solid var(--gold-border);}.cc-ic.gold svg{stroke:var(--gold);}
+.cc-ic.green{background:var(--green-bg);border:1px solid var(--green-border);}.cc-ic.green svg{stroke:var(--green);}
+.cc-ic.blue{background:var(--blue-bg);border:1px solid var(--blue-border);}.cc-ic.blue svg{stroke:var(--blue);}
+.contact-card h3{font-size:17px;font-weight:700;margin-bottom:0.5rem;}
+.contact-card .cc-main{font-size:14px;color:var(--gold);font-weight:600;margin-bottom:0.8rem;font-family:'JetBrains Mono',monospace;}
+.contact-card p{font-size:13px;color:var(--text-dim);line-height:1.65;margin-bottom:1rem;}
+.cc-meta{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--bg4);color:var(--text-dim);}
+.cc-meta b{color:var(--text);}
+
+/* form */
+.form-card{max-width:640px;margin:0 auto;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:2.5rem;}
+.form-row{margin-bottom:1.3rem;}
+.form-row label{display:block;font-size:12.5px;font-weight:600;color:var(--text-dim);margin-bottom:0.5rem;}
+.form-row input,.form-row select,.form-row textarea{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:10px;padding:12px 14px;color:var(--text);font-size:14px;outline:none;transition:border .15s;}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--gold);}
+.form-row textarea{resize:vertical;min-height:120px;}
+.form-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+@media(max-width:540px){.form-2{grid-template-columns:1fr;}}
+.form-btn{width:100%;padding:14px;border-radius:11px;font-size:14.5px;font-weight:700;color:#1A1206;background:var(--grad-gold);border:none;box-shadow:0 6px 18px rgba(224,172,82,0.25);transition:all .15s;}
+.form-btn:hover{transform:translateY(-2px);}
+.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--bg4);border:1px solid var(--green-border);color:var(--text);padding:13px 24px;border-radius:12px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;opacity:0;transition:all .3s;z-index:500;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+.toast svg{width:18px;height:18px;stroke:var(--green);}
+
+
+.auth-wrap{min-height:calc(100vh - 100px);display:flex;align-items:center;justify-content:center;padding:3rem 1.5rem;position:relative;}
+.auth-wrap::before{content:'';position:absolute;top:10%;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(255,184,77,0.10),transparent 65%);pointer-events:none;}
+.auth-card{width:100%;max-width:440px;background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--border);border-radius:24px;padding:2.5rem;position:relative;box-shadow:0 24px 60px rgba(0,0,0,0.4);}
+.auth-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad-gold);border-radius:24px 24px 0 0;}
+.auth-logo{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:1.8rem;}
+.auth-logo .nav-logo-mark{width:36px;height:36px;font-size:18px;}
+.auth-logo b{font-size:20px;font-weight:800;}
+.auth-head{text-align:center;margin-bottom:2rem;}
+.auth-head h1{font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-bottom:0.4rem;}
+.auth-head p{font-size:13.5px;color:var(--text-dim);}
+.auth-field{margin-bottom:1.2rem;}
+.auth-field label{display:block;font-size:12.5px;font-weight:600;color:var(--text-dim);margin-bottom:0.5rem;}
+.auth-input-wrap{position:relative;}
+.auth-input-wrap .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--text-faint);fill:none;stroke-width:2;}
+.auth-field input{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:11px;padding:13px 14px 13px 42px;color:var(--text);font-size:14px;outline:none;transition:all .15s;}
+.auth-field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,184,77,0.12);}
+.auth-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;font-size:12.5px;}
+.auth-check{display:flex;align-items:center;gap:7px;color:var(--text-dim);cursor:pointer;}
+.auth-check input{width:15px;height:15px;accent-color:var(--gold);}
+.auth-link{color:var(--gold);font-weight:600;cursor:pointer;}
+.auth-link:hover{text-decoration:underline;}
+.auth-btn{width:100%;padding:14px;border-radius:12px;font-size:14.5px;font-weight:700;color:#1A1206;background:var(--grad-gold);border:none;box-shadow:0 6px 20px rgba(255,184,77,0.35);transition:all .2s;margin-bottom:1.3rem;}
+.auth-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(255,184,77,0.5);}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:1.3rem 0;color:var(--text-faint);font-size:12px;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.auth-social{display:flex;gap:0.7rem;margin-bottom:1.5rem;}
+.auth-social button{flex:1;padding:11px;border-radius:11px;background:var(--bg);border:1px solid var(--border2);color:var(--text);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s;}
+.auth-social button:hover{background:var(--bg4);border-color:#3D4651;}
+.auth-social svg{width:17px;height:17px;}
+.auth-foot{text-align:center;font-size:13px;color:var(--text-dim);}
+.auth-msg{padding:11px 14px;border-radius:10px;font-size:12.5px;font-weight:500;margin-bottom:1.3rem;display:none;}
+.auth-msg.show{display:block;}
+.auth-msg.success{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green);}
+.auth-msg.error{background:var(--red-bg);border:1px solid rgba(255,91,91,0.3);color:var(--red);}
+
+
+.auth-wrap{min-height:calc(100vh - 100px);display:flex;align-items:center;justify-content:center;padding:3rem 1.5rem;position:relative;}
+.auth-wrap::before{content:'';position:absolute;top:5%;left:50%;transform:translateX(-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(181,123,255,0.10),transparent 65%);pointer-events:none;}
+.auth-card{width:100%;max-width:460px;background:linear-gradient(160deg,var(--bg3),var(--bg2));border:1px solid var(--border);border-radius:24px;padding:2.5rem;position:relative;box-shadow:0 24px 60px rgba(0,0,0,0.4);}
+.auth-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--grad-hero);border-radius:24px 24px 0 0;}
+.auth-logo{display:flex;align-items:center;justify-content:center;gap:9px;margin-bottom:1.6rem;}
+.auth-logo .nav-logo-mark{width:36px;height:36px;font-size:18px;}
+.auth-logo b{font-size:20px;font-weight:800;}
+.auth-head{text-align:center;margin-bottom:1.8rem;}
+.auth-head h1{font-size:26px;font-weight:800;letter-spacing:-0.5px;margin-bottom:0.4rem;}
+.auth-head p{font-size:13.5px;color:var(--text-dim);}
+.auth-field{margin-bottom:1.1rem;}
+.auth-field label{display:block;font-size:12.5px;font-weight:600;color:var(--text-dim);margin-bottom:0.5rem;}
+.auth-input-wrap{position:relative;}
+.auth-input-wrap .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--text-faint);fill:none;stroke-width:2;}
+.auth-field input,.auth-field select{width:100%;background:var(--bg);border:1px solid var(--border2);border-radius:11px;padding:13px 14px 13px 42px;color:var(--text);font-size:14px;outline:none;transition:all .15s;}
+.auth-field select{padding-left:42px;cursor:pointer;}
+.auth-field input:focus,.auth-field select:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(181,123,255,0.12);}
+.auth-2{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
+.auth-check-row{display:flex;align-items:flex-start;gap:9px;margin-bottom:1.4rem;font-size:12px;color:var(--text-dim);line-height:1.5;}
+.auth-check-row input{width:16px;height:16px;accent-color:var(--purple);margin-top:1px;flex-shrink:0;}
+.auth-link{color:var(--gold);font-weight:600;cursor:pointer;}
+.auth-link:hover{text-decoration:underline;}
+.auth-btn{width:100%;padding:14px;border-radius:12px;font-size:14.5px;font-weight:700;color:#fff;background:var(--grad-purple);border:none;box-shadow:0 6px 20px rgba(181,123,255,0.35);transition:all .2s;margin-bottom:1.3rem;}
+.auth-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(181,123,255,0.5);}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:1.2rem 0;color:var(--text-faint);font-size:12px;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.auth-social{display:flex;gap:0.7rem;margin-bottom:1.5rem;}
+.auth-social button{flex:1;padding:11px;border-radius:11px;background:var(--bg);border:1px solid var(--border2);color:var(--text);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .15s;}
+.auth-social button:hover{background:var(--bg4);border-color:#3D4651;}
+.auth-social svg{width:17px;height:17px;}
+.auth-foot{text-align:center;font-size:13px;color:var(--text-dim);}
+.auth-msg{padding:11px 14px;border-radius:10px;font-size:12.5px;font-weight:500;margin-bottom:1.3rem;display:none;}
+.auth-msg.show{display:block;}
+.auth-msg.success{background:var(--green-bg);border:1px solid var(--green-border);color:var(--green);}
+.auth-msg.error{background:var(--red-bg);border:1px solid rgba(255,91,91,0.3);color:var(--red);}
+.auth-perks{display:flex;gap:0.5rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.6rem;}
+.auth-perk{font-size:11px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--green-bg);border:1px solid var(--green-border);color:var(--green);}
+
+.page-view{animation:pageFade .35s ease;}
+@keyframes pageFade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+
+<div class="ticker" id="ticker-mount"></div>
+<nav>
+  <a href="#" onclick="goPage('home');return false;" class="nav-logo">
+    <div class="nav-logo-mark">C</div>
+    <b>Capiffy</b>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="goPage('home');return false;" data-nav="home">Home</a></li>
+    <li><a href="#" onclick="goPage('programs');return false;" data-nav="programs">Programs</a></li>
+    <li><a href="#" onclick="goPage('how');return false;" data-nav="how">How it works</a></li>
+    <li><a href="#" onclick="goPage('affiliates');return false;" data-nav="affiliates">Affiliates</a></li>
+    <li><a href="#" onclick="goPage('rules');return false;" data-nav="rules">Rules</a></li>
+    <li><a href="#" onclick="goPage('faq');return false;" data-nav="faq">FAQ</a></li>
+    <li><a href="#" onclick="goPage('contact');return false;" data-nav="contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-ghost" onclick="goPage('login')">Sign in</button>
+    <button class="btn-gold" onclick="goPage('signup')">Get funded</button>
+    <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </div>
+</nav>
+
+
+<div class="wrap">
+
+<div class="page-view" id="page-home" style="display:block;">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><span class="hero-badge-dot"></span> Now funding up to $200K accounts</div>
+  <h1>Your Edge.<br><strong class="grad-text">Our Capital.</strong></h1>
+  <p class="hero-sub">Capitalised prop firm with simulated funded accounts. Up to $200K backing, 80% profit split, paid in crypto on demand. No KYC to start.</p>
+  <div class="hero-btns">
+    <button class="btn-lg" onclick="goPage('signup')">Get funded →</button>
+    <a class="btn-lg-ghost" href="#" onclick="goPage('how');return false;">See how it works</a>
+  </div>
+  <div class="hero-kpis">
+    <div class="hero-kpi"><div class="val">$48M+</div><div class="lbl">Payouts issued</div></div>
+    <div class="hero-kpi"><div class="val">12,400+</div><div class="lbl">Funded traders</div></div>
+    <div class="hero-kpi"><div class="val">80%</div><div class="lbl">Profit split</div></div>
+    <div class="hero-kpi"><div class="val">1–3d</div><div class="lbl">Payout time</div></div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section class="alt-bg">
+  <div class="inner">
+    <div class="sec-head center">
+      <div class="sec-eye">How it works</div>
+      <div class="sec-h">Three steps to <strong>funded capital</strong></div>
+      <div class="sec-sub">From first click to first payout — no installs, no handoff, no surprises.</div>
+    </div>
+    <div class="steps3">
+      <div class="step3"><div class="step3-n">01</div><h3>Choose your challenge</h3><p>Pick a step type and account size from $5K to $200K. One-time fee — no subscription, no recurring charge.</p></div>
+      <div class="step3"><div class="step3-n">02</div><h3>Pass the evaluation</h3><p>Hit the profit target while respecting daily and total drawdown. Trade at your own pace — no time limit.</p></div>
+      <div class="step3"><div class="step3-n">03</div><h3>Get funded, get paid</h3><p>Trade your funded account with 80% profit split. Request a crypto payout on demand, settled in 1–3 business days.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a class="btn-lg-ghost" href="#" onclick="goPage('how');return false;">Full breakdown →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS PREVIEW -->
+<section>
+  <div class="inner">
+    <div class="sec-head center">
+      <div class="sec-eye">Programs</div>
+      <div class="sec-h">Pick your size. <strong>Trade your size.</strong></div>
+      <div class="sec-sub">One purchase, four paths to funded. Starting prices shown for the 50K account.</div>
+    </div>
+    <div class="prog-preview">
+      <div class="pp-card c1">
+        <span class="pp-tag">1-Step</span>
+        <h3>One-Step</h3>
+        <p class="pp-desc">Single 10% target. The fastest route to a funded account.</p>
+        <div class="pp-price">from <b>$39</b></div>
+        <ul class="pp-rules"><li>Profit target<span class="v">10%</span></li><li>Daily loss<span class="v">3%</span></li><li>Overall loss<span class="v">7%</span></li></ul>
+        <a class="pp-btn" href="#" onclick="goPage('programs');return false;">View pricing</a>
+      </div>
+      <div class="pp-card c2">
+        <span class="pp-tag">2-Step</span>
+        <h3>Two-Step</h3>
+        <p class="pp-desc">5% then 8% targets. Lower fees, classic evaluation.</p>
+        <div class="pp-price">from <b>$32</b></div>
+        <ul class="pp-rules"><li>Targets<span class="v">5%/8%</span></li><li>Daily loss<span class="v">4%</span></li><li>Overall loss<span class="v">10%</span></li></ul>
+        <a class="pp-btn" href="#" onclick="goPage('programs');return false;">View pricing</a>
+      </div>
+      <div class="pp-card c3">
+        <span class="pp-tag">3-Step</span>
+        <h3>Three-Step</h3>
+        <p class="pp-desc">5% / 5% / 5% targets. Lowest fees, tighter drawdown.</p>
+        <div class="pp-price">from <b>$25</b></div>
+        <ul class="pp-rules"><li>Targets<span class="v">5%×3</span></li><li>Daily loss<span class="v">5%</span></li><li>Overall loss<span class="v">5%</span></li></ul>
+        <a class="pp-btn" href="#" onclick="goPage('programs');return false;">View pricing</a>
+      </div>
+      <div class="pp-card c4">
+        <span class="pp-tag">Instant</span>
+        <h3>Instant Funded</h3>
+        <p class="pp-desc">No evaluation. Skip straight to a funded account today.</p>
+        <div class="pp-price">from <b>$89</b></div>
+        <ul class="pp-rules"><li>Evaluation<span class="v">None</span></li><li>Daily loss<span class="v">3%</span></li><li>Overall loss<span class="v">5%</span></li></ul>
+        <a class="pp-btn" href="#" onclick="goPage('programs');return false;">View pricing</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="alt-bg">
+  <div class="inner">
+    <div class="sec-head center">
+      <div class="sec-eye">Why Capiffy</div>
+      <div class="sec-h">What other firms hide, <strong>we tell you upfront</strong></div>
+      <div class="sec-sub">No hidden rules, no tricks. Transparent conditions from day one.</div>
+    </div>
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-ic gold"><svg viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><h3>Instant payouts</h3><p>Request profits anytime. Paid in crypto (USDT/BTC/ETH) within 1–3 business days. $50 minimum.</p></div>
+      <div class="feat"><div class="feat-ic green"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><h3>No time limits</h3><p>Take as long as you need on any challenge phase. No forced deadlines, no pressure.</p></div>
+      <div class="feat"><div class="feat-ic blue"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>80% profit split</h3><p>Keep 80% of every dollar you make. One of the best splits in the industry.</p></div>
+      <div class="feat"><div class="feat-ic purple"><svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><h3>Swap-free accounts</h3><p>Zero overnight charges on all evaluation and funded accounts. Trade any session freely.</p></div>
+      <div class="feat"><div class="feat-ic pink"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h3>No KYC to start</h3><p>Start trading immediately. KYC is only required at your first payout, not at signup.</p></div>
+      <div class="feat"><div class="feat-ic cyan"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>24/7 support</h3><p>A real team behind every account. Reach us anytime via live chat or email.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section>
+  <div class="inner">
+    <div class="sec-head center">
+      <div class="sec-eye">Issued certificates</div>
+      <div class="sec-h">Every payout, <strong>certified</strong></div>
+      <div class="sec-sub">A live wall of certificates handed to funded traders. Each one verifiable by its ID.</div>
+    </div>
+  </div>
+  <div class="cert-wrap">
+    <div class="cert-track">
+      <div class="cert"><div class="cert-type">Certificate of Payout</div><div class="cert-name">A. Okonkwo</div><div class="cert-amt">$5,300</div><div class="cert-id">CPF-2026-00128</div><div class="cert-badge payout">Payout issued</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Payout</div><div class="cert-name">N. Tanaka</div><div class="cert-amt">$22,470</div><div class="cert-id">CPF-2026-00103</div><div class="cert-badge payout">Payout issued</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Funding</div><div class="cert-name">D. Okonkwo</div><div class="cert-amt">$100K</div><div class="cert-id">CPF-2026-00047</div><div class="cert-badge funded">Funded trader</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Payout</div><div class="cert-name">L. Carter</div><div class="cert-amt">$14,650</div><div class="cert-id">CPF-2026-00081</div><div class="cert-badge payout">Payout issued</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Funding</div><div class="cert-name">M. Al-Rashid</div><div class="cert-amt">$100K</div><div class="cert-id">CPF-2026-00094</div><div class="cert-badge funded">Funded trader</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Payout</div><div class="cert-name">A. Singh</div><div class="cert-amt">$3,420</div><div class="cert-id">CPF-2026-00068</div><div class="cert-badge payout">Payout issued</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Funding</div><div class="cert-name">S. van der Berg</div><div class="cert-amt">$50K</div><div class="cert-id">CPF-2026-00117</div><div class="cert-badge funded">Funded trader</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Payout</div><div class="cert-name">R. Chen</div><div class="cert-amt">$4,180</div><div class="cert-id">CPF-2026-00036</div><div class="cert-badge payout">Payout issued</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Payout</div><div class="cert-name">A. Okonkwo</div><div class="cert-amt">$5,300</div><div class="cert-id">CPF-2026-00128</div><div class="cert-badge payout">Payout issued</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Payout</div><div class="cert-name">N. Tanaka</div><div class="cert-amt">$22,470</div><div class="cert-id">CPF-2026-00103</div><div class="cert-badge payout">Payout issued</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Funding</div><div class="cert-name">D. Okonkwo</div><div class="cert-amt">$100K</div><div class="cert-id">CPF-2026-00047</div><div class="cert-badge funded">Funded trader</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Payout</div><div class="cert-name">L. Carter</div><div class="cert-amt">$14,650</div><div class="cert-id">CPF-2026-00081</div><div class="cert-badge payout">Payout issued</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Funding</div><div class="cert-name">M. Al-Rashid</div><div class="cert-amt">$100K</div><div class="cert-id">CPF-2026-00094</div><div class="cert-badge funded">Funded trader</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Payout</div><div class="cert-name">A. Singh</div><div class="cert-amt">$3,420</div><div class="cert-id">CPF-2026-00068</div><div class="cert-badge payout">Payout issued</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Funding</div><div class="cert-name">S. van der Berg</div><div class="cert-amt">$50K</div><div class="cert-id">CPF-2026-00117</div><div class="cert-badge funded">Funded trader</div></div>
+      <div class="cert"><div class="cert-type">Certificate of Payout</div><div class="cert-name">R. Chen</div><div class="cert-amt">$4,180</div><div class="cert-id">CPF-2026-00036</div><div class="cert-badge payout">Payout issued</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-box">
+    <h2>Pick a program.<br><strong>Trade funded by next week.</strong></h2>
+    <p>Join thousands of funded traders. Start your challenge today.</p>
+    <button class="btn-lg" onclick="goPage('signup')">Get funded now →</button>
+  </div>
+</section>
+</div>
+</div>
+
+<div class="page-view" id="page-programs" style="display:none;">
+<section class="page-hero">
+  <div class="sec-eye">Funding programs</div>
+  <h1>Get funded. <strong class="grad-text">Keep 80%.</strong></h1>
+  <p>One purchase, four paths to funded. Pick the program that fits your style — every account is real broker liquidity, no synthetic ticks.</p>
+  <div class="hero-chips">
+    <span class="chip gold">Crypto payouts</span>
+    <span class="chip green">No KYC to start</span>
+    <span class="chip blue">On-demand payouts</span>
+    <span class="chip purple">80% profit split</span>
+  </div>
+</section>
+
+<section style="padding-top:1rem;">
+  <div class="prog-tabs">
+    <button class="prog-tab active" onclick="showPlan('1step',this)">1-Step</button>
+    <button class="prog-tab" onclick="showPlan('2step',this)">2-Step</button>
+    <button class="prog-tab" onclick="showPlan('3step',this)">3-Step</button>
+    <button class="prog-tab" onclick="showPlan('instant',this)">Instant</button>
+  </div>
+
+  <!-- 1-STEP -->
+  <div class="plans-wrap show" id="pl-1step">
+    <div class="plan"><div class="plan-size">5K</div><div class="plan-price"><sup>$</sup>39</div><div class="plan-acct">$5,000 account</div><ul class="plan-rules"><li>Target<span class="rv">10%</span></li><li>Daily<span class="rv">3%</span></li><li>Overall<span class="rv">7%</span></li><li>Float<span class="rv">1.5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan"><div class="plan-size">10K</div><div class="plan-price"><sup>$</sup>69</div><div class="plan-acct">$10,000 account</div><ul class="plan-rules"><li>Target<span class="rv">10%</span></li><li>Daily<span class="rv">3%</span></li><li>Overall<span class="rv">7%</span></li><li>Float<span class="rv">1.5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan"><div class="plan-size">25K</div><div class="plan-price"><sup>$</sup>139</div><div class="plan-acct">$25,000 account</div><ul class="plan-rules"><li>Target<span class="rv">10%</span></li><li>Daily<span class="rv">3%</span></li><li>Overall<span class="rv">7%</span></li><li>Float<span class="rv">1.5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan pop"><div class="plan-badge">Popular</div><div class="plan-size">50K</div><div class="plan-price"><sup>$</sup>249</div><div class="plan-acct">$50,000 account</div><ul class="plan-rules"><li>Target<span class="rv">10%</span></li><li>Daily<span class="rv">3%</span></li><li>Overall<span class="rv">7%</span></li><li>Float<span class="rv">1.5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan"><div class="plan-size">100K</div><div class="plan-price"><sup>$</sup>449</div><div class="plan-acct">$100,000 account</div><ul class="plan-rules"><li>Target<span class="rv">10%</span></li><li>Daily<span class="rv">3%</span></li><li>Overall<span class="rv">7%</span></li><li>Float<span class="rv">1.5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan"><div class="plan-size">200K</div><div class="plan-price"><sup>$</sup>849</div><div class="plan-acct">$200,000 account</div><ul class="plan-rules"><li>Target<span class="rv">10%</span></li><li>Daily<span class="rv">3%</span></li><li>Overall<span class="rv">7%</span></li><li>Float<span class="rv">1.5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+  </div>
+
+  <!-- 2-STEP -->
+  <div class="plans-wrap" id="pl-2step">
+    <div class="plan"><div class="plan-size">5K</div><div class="plan-price"><sup>$</sup>32</div><div class="plan-acct">$5,000 account</div><ul class="plan-rules"><li>P1<span class="rv">5%</span></li><li>P2<span class="rv">8%</span></li><li>Daily<span class="rv">4%</span></li><li>Overall<span class="rv">10%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan"><div class="plan-size">10K</div><div class="plan-price"><sup>$</sup>54</div><div class="plan-acct">$10,000 account</div><ul class="plan-rules"><li>P1<span class="rv">5%</span></li><li>P2<span class="rv">8%</span></li><li>Daily<span class="rv">4%</span></li><li>Overall<span class="rv">10%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan"><div class="plan-size">25K</div><div class="plan-price"><sup>$</sup>119</div><div class="plan-acct">$25,000 account</div><ul class="plan-rules"><li>P1<span class="rv">5%</span></li><li>P2<span class="rv">8%</span></li><li>Daily<span class="rv">4%</span></li><li>Overall<span class="rv">10%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan pop"><div class="plan-badge">Popular</div><div class="plan-size">50K</div><div class="plan-price"><sup>$</sup>219</div><div class="plan-acct">$50,000 account</div><ul class="plan-rules"><li>P1<span class="rv">5%</span></li><li>P2<span class="rv">8%</span></li><li>Daily<span class="rv">4%</span></li><li>Overall<span class="rv">10%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan"><div class="plan-size">100K</div><div class="plan-price"><sup>$</sup>399</div><div class="plan-acct">$100,000 account</div><ul class="plan-rules"><li>P1<span class="rv">5%</span></li><li>P2<span class="rv">8%</span></li><li>Daily<span class="rv">4%</span></li><li>Overall<span class="rv">10%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan"><div class="plan-size">200K</div><div class="plan-price"><sup>$</sup>749</div><div class="plan-acct">$200,000 account</div><ul class="plan-rules"><li>P1<span class="rv">5%</span></li><li>P2<span class="rv">8%</span></li><li>Daily<span class="rv">4%</span></li><li>Overall<span class="rv">10%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+  </div>
+
+  <!-- 3-STEP -->
+  <div class="plans-wrap" id="pl-3step">
+    <div class="plan"><div class="plan-size">5K</div><div class="plan-price"><sup>$</sup>25</div><div class="plan-acct">$5,000 account</div><ul class="plan-rules"><li>Each<span class="rv">5%</span></li><li>Phases<span class="rv">3</span></li><li>Daily<span class="rv">5%</span></li><li>Overall<span class="rv">5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan"><div class="plan-size">10K</div><div class="plan-price"><sup>$</sup>45</div><div class="plan-acct">$10,000 account</div><ul class="plan-rules"><li>Each<span class="rv">5%</span></li><li>Phases<span class="rv">3</span></li><li>Daily<span class="rv">5%</span></li><li>Overall<span class="rv">5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan"><div class="plan-size">25K</div><div class="plan-price"><sup>$</sup>99</div><div class="plan-acct">$25,000 account</div><ul class="plan-rules"><li>Each<span class="rv">5%</span></li><li>Phases<span class="rv">3</span></li><li>Daily<span class="rv">5%</span></li><li>Overall<span class="rv">5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan pop"><div class="plan-badge">Best value</div><div class="plan-size">50K</div><div class="plan-price"><sup>$</sup>179</div><div class="plan-acct">$50,000 account</div><ul class="plan-rules"><li>Each<span class="rv">5%</span></li><li>Phases<span class="rv">3</span></li><li>Daily<span class="rv">5%</span></li><li>Overall<span class="rv">5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan"><div class="plan-size">100K</div><div class="plan-price"><sup>$</sup>329</div><div class="plan-acct">$100,000 account</div><ul class="plan-rules"><li>Each<span class="rv">5%</span></li><li>Phases<span class="rv">3</span></li><li>Daily<span class="rv">5%</span></li><li>Overall<span class="rv">5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+    <div class="plan"><div class="plan-size">200K</div><div class="plan-price"><sup>$</sup>599</div><div class="plan-acct">$200,000 account</div><ul class="plan-rules"><li>Each<span class="rv">5%</span></li><li>Phases<span class="rv">3</span></li><li>Daily<span class="rv">5%</span></li><li>Overall<span class="rv">5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Start</button></div>
+  </div>
+
+  <!-- INSTANT -->
+  <div class="plans-wrap" id="pl-instant">
+    <div class="plan"><div class="plan-size">5K</div><div class="plan-price"><sup>$</sup>89</div><div class="plan-acct">$5,000 instant</div><ul class="plan-rules"><li>Eval<span class="rv">None</span></li><li>Daily<span class="rv">3%</span></li><li>Overall<span class="rv">5%</span></li><li>Float<span class="rv">1.5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Get access</button></div>
+    <div class="plan"><div class="plan-size">10K</div><div class="plan-price"><sup>$</sup>159</div><div class="plan-acct">$10,000 instant</div><ul class="plan-rules"><li>Eval<span class="rv">None</span></li><li>Daily<span class="rv">3%</span></li><li>Overall<span class="rv">5%</span></li><li>Float<span class="rv">1.5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Get access</button></div>
+    <div class="plan"><div class="plan-size">25K</div><div class="plan-price"><sup>$</sup>349</div><div class="plan-acct">$25,000 instant</div><ul class="plan-rules"><li>Eval<span class="rv">None</span></li><li>Daily<span class="rv">3%</span></li><li>Overall<span class="rv">5%</span></li><li>Float<span class="rv">1.5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Get access</button></div>
+    <div class="plan pop"><div class="plan-badge">Best value</div><div class="plan-size">50K</div><div class="plan-price"><sup>$</sup>629</div><div class="plan-acct">$50,000 instant</div><ul class="plan-rules"><li>Eval<span class="rv">None</span></li><li>Daily<span class="rv">3%</span></li><li>Overall<span class="rv">5%</span></li><li>Float<span class="rv">1.5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Get access</button></div>
+    <div class="plan"><div class="plan-size">100K</div><div class="plan-price"><sup>$</sup>1,149</div><div class="plan-acct">$100,000 instant</div><ul class="plan-rules"><li>Eval<span class="rv">None</span></li><li>Daily<span class="rv">3%</span></li><li>Overall<span class="rv">5%</span></li><li>Float<span class="rv">1.5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Get access</button></div>
+    <div class="plan"><div class="plan-size">200K</div><div class="plan-price"><sup>$</sup>2,199</div><div class="plan-acct">$200,000 instant</div><ul class="plan-rules"><li>Eval<span class="rv">None</span></li><li>Daily<span class="rv">3%</span></li><li>Overall<span class="rv">5%</span></li><li>Float<span class="rv">1.5%</span></li><li>Split<span class="rv">80%</span></li></ul><button class="plan-btn" onclick="goPage('login')">Get access</button></div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="alt-bg">
+  <div class="inner">
+    <div class="sec-head center">
+      <div class="sec-eye">Side by side</div>
+      <div class="sec-h">Compare every program <strong>in one glance</strong></div>
+      <div class="sec-sub">The numbers behind each tier — targets, drawdown, leverage, payouts — so you can pick by rules, not marketing.</div>
+    </div>
+    <div class="cmp-scroll">
+      <table class="cmp-table">
+        <thead><tr><th>Rule</th><th class="cmp-col-1">1-Step</th><th class="cmp-col-2">2-Step</th><th class="cmp-col-3">3-Step</th><th class="cmp-col-4">Instant</th></tr></thead>
+        <tbody>
+          <tr><td>Profit target</td><td>10%</td><td>5% / 8%</td><td>5% / 5% / 5%</td><td>None</td></tr>
+          <tr><td>Max overall loss</td><td>7%</td><td>10%</td><td>5%</td><td>5%</td></tr>
+          <tr><td>Max daily loss</td><td>3%</td><td>4%</td><td>5%</td><td>3%</td></tr>
+          <tr><td>Max floating loss</td><td>1.5%</td><td>1.5%</td><td>1.5%</td><td>1.5%</td></tr>
+          <tr><td>Leverage</td><td>1:100</td><td>1:100</td><td>1:100</td><td>1:100</td></tr>
+          <tr><td>Profit split</td><td>80%</td><td>80%</td><td>80%</td><td>80%</td></tr>
+          <tr><td>Min profitable days</td><td>3</td><td>3</td><td>3</td><td>3</td></tr>
+          <tr><td>Payout</td><td>On-demand</td><td>On-demand</td><td>On-demand</td><td>On-demand</td></tr>
+          <tr><td>Evaluation window</td><td>Unlimited</td><td>Unlimited</td><td>Unlimited</td><td>N/A</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div class="cta-box">
+    <h2>Ready to <strong>get funded?</strong></h2>
+    <p>Pick your program and start your challenge in under 60 seconds.</p>
+    <button class="btn-lg" onclick="goPage('login')">Start your challenge →</button>
+  </div>
+</section>
+</div>
+</div>
+
+<div class="page-view" id="page-how" style="display:none;">
+<section class="page-hero">
+  <div class="sec-eye">How it works</div>
+  <h1>Browser to funded in <strong class="grad-text">three steps</strong></h1>
+  <p>Pick your program, pass the evaluation, get paid in crypto. The whole flow happens inside our terminal — no installs, no handoff.</p>
+</section>
+
+<section style="padding-top:1rem;">
+  <div class="inner">
+    <div class="step-block">
+      <div class="step-big-n">01</div>
+      <div>
+        <h2>Buy a program</h2>
+        <p>Pick a step type and account size. One-time fee — no subscription, no recurring charge. Setup takes under 60 seconds. The trading dashboard opens the moment payment lands — no install, no extra accounts.</p>
+        <div class="step-list-title">What you need</div>
+        <ul class="step-list">
+          <li>A working email</li>
+          <li>Funds for the one-time program fee</li>
+          <li>A crypto wallet for payouts (later)</li>
+          <li>No KYC documents at this stage</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-big-n">02</div>
+      <div>
+        <h2>Pass the evaluation</h2>
+        <p>Hit the profit target while respecting daily and total drawdown. Trade real prices in our terminal, on your own schedule. No time pressure — you set the pace.</p>
+        <div class="step-list-title">What you trade</div>
+        <ul class="step-list">
+          <li>Live broker liquidity, never synthetic feed</li>
+          <li>Swap-free across every instrument</li>
+          <li>News-window + weekend-flat rules apply</li>
+          <li>Daily DD 3–5%, total DD 5–10% by program</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-block">
+      <div class="step-big-n">03</div>
+      <div>
+        <h2>Get funded, get paid</h2>
+        <p>Trade your funded account with an 80% profit split. Request a payout on-demand the moment your account passes the readiness gates — settlement in crypto within 1–3 business days. Funded accounts have no expiry.</p>
+        <div class="step-list-title">What happens</div>
+        <ul class="step-list">
+          <li>KYC runs once, only at first payout</li>
+          <li>On-demand crypto payouts — no fixed cycle</li>
+          <li>80% trader share on every payout</li>
+          <li>Scale up to $600K aggregate capital</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VS -->
+<section class="alt-bg">
+  <div class="inner">
+    <div class="sec-head center">
+      <div class="sec-eye">Why Capiffy</div>
+      <div class="sec-h">What other firms hide. <strong>We tell you upfront.</strong></div>
+    </div>
+    <div class="vs-table">
+      <div class="vs-head"><div class="them-h">Most firms</div><div class="us-h">Capiffy</div></div>
+      <div class="vs-row"><div class="vs-cell them">KYC at signup</div><div class="vs-cell us">KYC only at first payout</div></div>
+      <div class="vs-row"><div class="vs-cell them">Hidden swap charges</div><div class="vs-cell us">Swap-free, every instrument</div></div>
+      <div class="vs-row"><div class="vs-cell them">Synthetic price feed</div><div class="vs-cell us">Real broker liquidity</div></div>
+      <div class="vs-row"><div class="vs-cell them">Time-limited evaluations</div><div class="vs-cell us">No time limit</div></div>
+      <div class="vs-row"><div class="vs-cell them">Fixed weekly / monthly cycles</div><div class="vs-cell us">On-demand crypto, paid in 1–3 days</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK FAQ -->
+<section>
+  <div class="inner">
+    <div class="sec-head center">
+      <div class="sec-eye">Quick answers</div>
+      <div class="sec-h">Four questions <strong>everyone asks</strong></div>
+    </div>
+    <div class="faq-mini">
+      <div class="faq-mini-item"><h4>How fast can I start?</h4><p>Immediately. Once payment lands, your evaluation account is provisioned within seconds and the trading dashboard opens. KYC is only required at first payout, not at signup.</p></div>
+      <div class="faq-mini-item"><h4>What's the profit split?</h4><p>Profit split is 80% trader / 20% Capiffy on every program. The split is fixed — there are no hidden tiers or downgrades.</p></div>
+      <div class="faq-mini-item"><h4>When do I get my first payout?</h4><p>Payouts are on-demand. Request anytime once your account passes the readiness gates (KYC + $50 net profit + no open positions + risk-engine clear). Settlement lands in your crypto wallet within 1–3 business days.</p></div>
+      <div class="faq-mini-item"><h4>What if I fail the evaluation?</h4><p>No penalty. Re-purchase any program or request a reset at a reduced fee. Funded accounts that breach drawdown can be restored via the same reset flow.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a class="btn-lg-ghost" href="#" onclick="goPage('faq');return false;">See all FAQs →</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div class="cta-box">
+    <h2>Start the <strong>3 steps now</strong></h2>
+    <p>Pick a program, pass the evaluation, trade funded by next week.</p>
+    <button class="btn-lg" onclick="goPage('signup')">Get funded →</button>
+  </div>
+</section>
+</div>
+</div>
+
+<div class="page-view" id="page-affiliates" style="display:none;">
+<section class="page-hero">
+  <div class="sec-eye">Affiliate program</div>
+  <h1>Earn up to <strong class="grad-text">15%</strong><br>on every referral</h1>
+  <p>Climb from Rising Partner to Ambassador. Higher tiers unlock bigger commissions, faster payouts, free funded accounts, and giveaway pools for your audience.</p>
+</section>
+
+<!-- TIERS -->
+<section style="padding-top:1rem;">
+  <div class="tier-cards">
+    <!-- RISING / BRONZE -->
+    <div class="tier bronze">
+      <div class="tier-trophy">🏆</div>
+      <div class="tier-name">Rising Partner</div>
+      <div class="tier-box">
+        <div class="tier-box-label">Commission</div>
+        <div class="tier-box-val">5%</div>
+        <div class="tier-box-sub">on every referral</div>
+      </div>
+      <div class="tier-box">
+        <div class="tier-box-label">Referrals to unlock</div>
+        <div class="tier-box-val">0</div>
+        <div class="tier-box-sub">open to everyone</div>
+      </div>
+      <div class="tier-box">
+        <div class="tier-box-label">Payout schedule</div>
+        <div class="tier-box-val sm">Monthly</div>
+        <div class="tier-box-sub">on the 1st</div>
+      </div>
+      <button class="tier-btn" onclick="goPage('signup')">Start as Rising</button>
+    </div>
+
+    <!-- ELITE / SILVER -->
+    <div class="tier silver">
+      <div class="tier-trophy">🏆</div>
+      <div class="tier-name">Elite Partner</div>
+      <div class="tier-box">
+        <div class="tier-box-label">Commission</div>
+        <div class="tier-box-val">10%</div>
+        <div class="tier-box-sub">on every referral</div>
+      </div>
+      <div class="tier-box">
+        <div class="tier-box-label">Referrals to unlock</div>
+        <div class="tier-box-val">50</div>
+        <div class="tier-box-sub">funded referrals</div>
+      </div>
+      <div class="tier-box">
+        <div class="tier-box-label">Payout schedule</div>
+        <div class="tier-box-val sm">Monthly</div>
+        <div class="tier-box-sub">on the 1st</div>
+      </div>
+      <div class="tier-included-label">Also included</div>
+      <div class="tier-perk">
+        <div class="tier-perk-val">$25,000</div>
+        <div class="tier-perk-name">2-Step funded account</div>
+        <div class="tier-perk-desc">100% free — trade as your own</div>
+      </div>
+      <div class="tier-perk">
+        <div class="tier-perk-val">5 × $5K</div>
+        <div class="tier-perk-name">2-Step giveaway accounts</div>
+        <div class="tier-perk-desc">Drop them to your audience</div>
+      </div>
+      <button class="tier-btn" onclick="goPage('signup')">Reach Elite</button>
+    </div>
+
+    <!-- AMBASSADOR / GOLD -->
+    <div class="tier gold">
+      <div class="tier-trophy">🏆</div>
+      <div class="tier-name">Ambassador Partner</div>
+      <div class="tier-box">
+        <div class="tier-box-label">Commission</div>
+        <div class="tier-box-val">15%</div>
+        <div class="tier-box-sub">on every referral</div>
+      </div>
+      <div class="tier-box">
+        <div class="tier-box-label">Referrals to unlock</div>
+        <div class="tier-box-val">200</div>
+        <div class="tier-box-sub">funded referrals</div>
+      </div>
+      <div class="tier-box">
+        <div class="tier-box-label">Payout schedule</div>
+        <div class="tier-box-val sm">Twice a month</div>
+        <div class="tier-box-sub">on the 1st & 15th</div>
+      </div>
+      <div class="tier-included-label">Also included</div>
+      <div class="tier-perk">
+        <div class="tier-perk-val">$100,000</div>
+        <div class="tier-perk-name">2-Step funded account</div>
+        <div class="tier-perk-desc">Six figures on the house</div>
+      </div>
+      <div class="tier-perk">
+        <div class="tier-perk-val">10 × $5K</div>
+        <div class="tier-perk-name">2-Step giveaway accounts</div>
+        <div class="tier-perk-desc">A full pool to grow your audience</div>
+      </div>
+      <button class="tier-btn" onclick="goPage('signup')">Become Ambassador</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="alt-bg">
+  <div class="inner">
+    <div class="sec-head center">
+      <div class="sec-eye">How it works</div>
+      <div class="sec-h">Refer in <strong>three steps</strong></div>
+    </div>
+    <div class="how-aff">
+      <div class="aff-step"><div class="aff-step-n">1</div><h3>Get your link</h3><p>Sign up for the affiliate program and grab your unique referral link from the dashboard.</p></div>
+      <div class="aff-step"><div class="aff-step-n">2</div><h3>Share it</h3><p>Share your link on social media, YouTube, Discord, or with your trading community.</p></div>
+      <div class="aff-step"><div class="aff-step-n">3</div><h3>Earn commission</h3><p>Earn your tier rate on every program purchase from your referrals — paid in crypto.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div class="cta-box">
+    <h2>Start earning <strong>today</strong></h2>
+    <p>Join the Capiffy affiliate program and turn your audience into income.</p>
+    <button class="btn-lg" onclick="goPage('signup')">Join affiliate program →</button>
+  </div>
+</section>
+</div>
+</div>
+
+<div class="page-view" id="page-rules" style="display:none;">
+<section class="page-hero">
+  <div class="sec-eye">Challenge rules</div>
+  <h1>Know the rules <strong class="grad-text">before you trade</strong></h1>
+  <p>Every rule, in plain English, with the exact numbers. Read these once and we don't move the goalposts after you start.</p>
+</section>
+
+<section style="padding-top:1rem;">
+  <!-- PROGRAM TABS -->
+  <div class="rule-tabs">
+    <button class="rule-tab active" onclick="showRule('1step',this)">1-Step</button>
+    <button class="rule-tab" onclick="showRule('2step',this)">2-Step</button>
+    <button class="rule-tab" onclick="showRule('3step',this)">3-Step</button>
+    <button class="rule-tab" onclick="showRule('instant',this)">Instant</button>
+  </div>
+
+  <!-- 1-STEP -->
+  <div class="rule-content show" id="rc-1step">
+    <div class="phase-card">
+      <div class="phase-head"><span class="phase-tag">Evaluation</span><h3>Single phase to funded</h3></div>
+      <div class="target-box">
+        <div class="tinfo"><h4>Profit target</h4><p>Reach the target while respecting risk limits. No time pressure.</p></div>
+        <div style="text-align:right;"><div class="target-val">10%</div><div class="target-meta">Leverage <b>1:100</b> · Period <b>Unlimited</b></div></div>
+      </div>
+      <div class="limit-grid">
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Max Daily Loss</span><span class="limit-val">3%</span></div><div class="limit-desc">The amount you can lose in a single day, measured from the 00:00 UTC reset.</div></div>
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Max Overall Loss</span><span class="limit-val">7%</span></div><div class="limit-desc">The total amount you can lose from the starting balance.</div></div>
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Max Floating Loss</span><span class="limit-val">1.5%</span></div><div class="limit-desc">Open trades closed if breached; account stays active. Repeat = breach.</div></div>
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Min Profitable Days</span><span class="limit-val">3 days</span></div><div class="limit-desc">Days with net profit ≥ 0.5% of starting balance needed to pass.</div></div>
+      </div>
+      <div class="rule-badges">
+        <span class="rbadge restrict">⊘ News trading restricted</span>
+        <span class="rbadge restrict">⊘ Weekend holding restricted</span>
+        <span class="rbadge ok">✓ No time limit</span>
+        <span class="rbadge info">↻ Inactivity 30 days</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-STEP -->
+  <div class="rule-content" id="rc-2step">
+    <div class="phase-card">
+      <div class="phase-head"><span class="phase-tag">Phase 1</span><h3>Step 1 of 2</h3></div>
+      <div class="target-box">
+        <div class="tinfo"><h4>Profit target</h4><p>Reach the target while respecting the risk limits below.</p></div>
+        <div style="text-align:right;"><div class="target-val">5%</div><div class="target-meta">Leverage <b>1:100</b> · Period <b>Unlimited</b></div></div>
+      </div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-head"><span class="phase-tag" style="background:var(--purple-bg);color:var(--purple);">Phase 2</span><h3>Step 2 of 2</h3></div>
+      <div class="target-box">
+        <div class="tinfo"><h4>Profit target</h4><p>A further verification phase with the same risk rules.</p></div>
+        <div style="text-align:right;"><div class="target-val">8%</div><div class="target-meta">Leverage <b>1:100</b> · Period <b>Unlimited</b></div></div>
+      </div>
+      <div class="limit-grid">
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Max Daily Loss</span><span class="limit-val">4%</span></div><div class="limit-desc">Applies to every phase and the funded account.</div></div>
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Max Overall Loss</span><span class="limit-val">10%</span></div><div class="limit-desc">The total amount you can lose overall.</div></div>
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Max Floating Loss</span><span class="limit-val">1.5%</span></div><div class="limit-desc">Soft breach — open trades close, account stays active.</div></div>
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Min Profitable Days</span><span class="limit-val">3 days</span></div><div class="limit-desc">Net profit ≥ 0.5% of starting balance per qualifying day.</div></div>
+      </div>
+      <div class="rule-badges">
+        <span class="rbadge restrict">⊘ News trading restricted</span>
+        <span class="rbadge restrict">⊘ Weekend holding restricted</span>
+        <span class="rbadge ok">✓ No time limit</span>
+        <span class="rbadge info">↻ Inactivity 30 days</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-STEP -->
+  <div class="rule-content" id="rc-3step">
+    <div class="phase-card">
+      <div class="phase-head"><span class="phase-tag">3 Phases</span><h3>5% / 5% / 5% to funded</h3></div>
+      <div class="target-box">
+        <div class="tinfo"><h4>Profit target — each phase</h4><p>Three verification phases, each with the same 5% target and risk rules.</p></div>
+        <div style="text-align:right;"><div class="target-val">5%×3</div><div class="target-meta">Leverage <b>1:100</b> · Period <b>Unlimited</b></div></div>
+      </div>
+      <div class="limit-grid">
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Max Daily Loss</span><span class="limit-val">5%</span></div><div class="limit-desc">The amount you can lose in a single day.</div></div>
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Max Overall Loss</span><span class="limit-val">5%</span></div><div class="limit-desc">The total amount you can lose overall — tighter than other programs.</div></div>
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Max Floating Loss</span><span class="limit-val">1.5%</span></div><div class="limit-desc">Open trades closed if breached; account stays active.</div></div>
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Min Profitable Days</span><span class="limit-val">3 days</span></div><div class="limit-desc">Net profit ≥ 0.5% of starting balance per qualifying day.</div></div>
+      </div>
+      <div class="rule-badges">
+        <span class="rbadge restrict">⊘ News trading restricted</span>
+        <span class="rbadge restrict">⊘ Weekend holding restricted</span>
+        <span class="rbadge ok">✓ No time limit</span>
+        <span class="rbadge info">↻ Inactivity 30 days</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INSTANT -->
+  <div class="rule-content" id="rc-instant">
+    <div class="phase-card">
+      <div class="phase-head"><span class="phase-tag" style="background:var(--green-bg);color:var(--green);">Instant Funded</span><h3>No evaluation — funded from day one</h3></div>
+      <div class="target-box">
+        <div class="tinfo"><h4>Profit target</h4><p>None. Skip the evaluation and start trading a funded account immediately.</p></div>
+        <div style="text-align:right;"><div class="target-val" style="background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;">None</div><div class="target-meta">Leverage <b>1:100</b></div></div>
+      </div>
+      <div class="limit-grid">
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Max Daily Loss</span><span class="limit-val">3%</span></div><div class="limit-desc">The amount you can lose in a single day.</div></div>
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Max Overall Loss</span><span class="limit-val">5%</span></div><div class="limit-desc">The total amount you can lose overall.</div></div>
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Max Floating Loss</span><span class="limit-val">1.5%</span></div><div class="limit-desc">Soft breach — open trades close, profit split drops to 40%.</div></div>
+        <div class="limit-item"><div class="limit-top"><span class="limit-name">Consistency rule</span><span class="limit-val">20%</span></div><div class="limit-desc">Your single best day can't exceed 20% of total profit, checked before payout.</div></div>
+      </div>
+      <div class="rule-badges">
+        <span class="rbadge restrict">⊘ News trading restricted</span>
+        <span class="rbadge restrict">⊘ Weekend holding restricted</span>
+        <span class="rbadge ok">✓ No evaluation</span>
+        <span class="rbadge info">↻ Inactivity 30 days</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GENERAL RULES (apply to all) -->
+<section class="alt-bg">
+  <div class="inner">
+    <div class="sec-head center">
+      <div class="sec-eye">Applies to all programs</div>
+      <div class="sec-h">The rules that <strong>never change</strong></div>
+      <div class="sec-sub">These conditions apply across every program and account type.</div>
+    </div>
+    <div style="max-width:820px;margin:0 auto;">
+      <div class="gen-rule"><div class="gen-rule-ic" style="background:var(--red-bg);border:1px solid rgba(240,86,75,0.25);"><svg viewBox="0 0 24 24" stroke="var(--red)"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg></div><div><h4>News trading <span class="val-chip">Restricted</span></h4><p>No opening or holding positions within ±2 minutes of a high-impact news release on the affected instrument — on both evaluation and funded accounts.</p></div></div>
+      <div class="gen-rule"><div class="gen-rule-ic" style="background:var(--red-bg);border:1px solid rgba(240,86,75,0.25);"><svg viewBox="0 0 24 24" stroke="var(--red)"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><h4>Weekend holding <span class="val-chip">Restricted</span></h4><p>All positions must be closed before Friday market close. Holding positions over the weekend (Friday close to Monday open) is not allowed.</p></div></div>
+      <div class="gen-rule"><div class="gen-rule-ic" style="background:var(--gold-bg);border:1px solid var(--gold-border);"><svg viewBox="0 0 24 24" stroke="var(--gold)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div><h4>Max floating loss <span class="val-chip">1.5%</span></h4><p>Open-position unrealised loss may not exceed 1.5% of balance. A soft breach closes open trades; the account stays active. A repeat breach escalates to a hard breach.</p></div></div>
+      <div class="gen-rule"><div class="gen-rule-ic" style="background:var(--green-bg);border:1px solid var(--green-border);"><svg viewBox="0 0 24 24" stroke="var(--green)"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg></div><div><h4>Min profitable days <span class="val-chip">3 days</span></h4><p>At least 3 trading days with net profit ≥ 0.5% of the starting balance are required before a payout is released.</p></div></div>
+      <div class="gen-rule"><div class="gen-rule-ic" style="background:var(--blue-bg);border:1px solid var(--blue-border);"><svg viewBox="0 0 24 24" stroke="var(--blue)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><h4>Inactivity limit <span class="val-chip">30 days</span></h4><p>Accounts must show trading activity at least once every 30 calendar days, or the account is placed on hold until you trade again.</p></div></div>
+      <div class="gen-rule"><div class="gen-rule-ic" style="background:var(--purple-bg);border:1px solid var(--purple-border);"><svg viewBox="0 0 24 24" stroke="var(--purple)"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><h4>Sub-1-minute trades <span class="val-chip">Deducted</span></h4><p>On funded accounts, profit from any trade closed in under 1 minute is deducted from your payout.</p></div></div>
+      <div class="gen-rule"><div class="gen-rule-ic" style="background:var(--cyan-bg);border:1px solid var(--cyan-border);"><svg viewBox="0 0 24 24" stroke="var(--cyan)"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><h4>Leverage <span class="val-chip">1:100</span></h4><p>Up to 1:100 on forex. Set per asset class: 1:25 on indices and metals, 1:5 on commodities, 1:2 on crypto.</p></div></div>
+      <div class="gen-rule"><div class="gen-rule-ic" style="background:var(--gold-bg);border:1px solid var(--gold-border);"><svg viewBox="0 0 24 24" stroke="var(--gold)"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div><h4>Profit split <span class="val-chip">80%</span></h4><p>Keep 80% of profit on funded accounts, paid in crypto on demand. Drops to 40% after a soft floating-loss breach.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div class="cta-box">
+    <h2>Ready to trade? <strong>Start a challenge.</strong></h2>
+    <p>Now you know the rules. Pick a program and get funded.</p>
+    <button class="btn-lg" onclick="goPage('login')">Start a challenge →</button>
+  </div>
+</section>
+</div>
+</div>
+
+<div class="page-view" id="page-faq" style="display:none;">
+<section class="page-hero">
+  <div class="sec-eye">FAQ</div>
+  <h1>Questions? <strong class="grad-text">We have answers.</strong></h1>
+  <p>Quick answers to the questions we hear most often — from getting started to trading rules and payouts. Need something else? Contact us.</p>
+</section>
+
+<section style="padding-top:1rem;">
+  <div class="faq-cats">
+    <button class="faq-cat active" onclick="showFaq('start',this)">Getting started</button>
+    <button class="faq-cat" onclick="showFaq('rules',this)">Trading rules</button>
+    <button class="faq-cat" onclick="showFaq('eval',this)">Evaluation</button>
+    <button class="faq-cat" onclick="showFaq('payouts',this)">Payouts</button>
+    <button class="faq-cat" onclick="showFaq('billing',this)">Billing</button>
+  </div>
+
+  <!-- GETTING STARTED -->
+  <div class="faq-section show" id="fs-start">
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Do I trade real money on Capiffy?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">No. Capiffy is a simulated trading environment — every evaluation and funded account trades on demo capital that mirrors live market prices, so you carry zero real-money market risk. The rewards you withdraw, however, are real cash paid from your performance.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">When does my account start?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Your account goes live the moment your payment clears and we provision it — usually within minutes. Trading days are counted from your first opened position, not from the provisioning timestamp.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">When will I get access to the trading account?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Login details and the web trade panel are activated automatically the moment your payment is confirmed. You receive an email with the credentials, and the account also appears inside your trader dashboard.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Who can join, and are any countries restricted?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Anyone 18 or older can trade with Capiffy. We only restrict traders from sanctioned jurisdictions; if your country is restricted, checkout will let you know. Your identity and country are confirmed at KYC, before your first payout.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">How many accounts can I have active at once?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">You can hold several evaluation and funded accounts at the same time. What is not allowed is copy-trading or hedging the same position across your own accounts — each account must trade on its own.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">What time zone are the rules based on?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">All risk anchors — the daily-loss reset, news windows and weekend close — reference UTC. The trading-day boundary and the daily-loss reset roll at 00:00 UTC.</div></div>
+  </div>
+
+  <!-- TRADING RULES -->
+  <div class="faq-section" id="fs-rules">
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">What are the trading objectives and loss limits?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Each program has a profit target (except Instant), a maximum daily loss and a maximum overall loss. 1-Step is a 10% target with 3% daily and 7% overall loss; 2-Step is 5% then 8% with 4% daily and 10% overall; 3-Step is 5%/5%/5% with 5% daily and overall; Instant has no target with 3% daily and 5% overall.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Can I trade the news?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">No. Opening or holding a position on the affected instrument within roughly two minutes either side of a high-impact news release is not allowed — on both evaluation and funded accounts.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Can I hold trades overnight or over the weekend?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Holding overnight within the trading week is fine. Holding positions over the weekend (from Friday close to Monday open) is not allowed — close them before the weekend break.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Is there a consistency rule?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">On Instant Funded a consistency rule applies: your single best day cannot make up more than 20% of your total profit, checked before a payout. The 1-Step, 2-Step and 3-Step programs have no consistency cap.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Is there a maximum floating (unrealised) loss?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Yes — open positions cannot sit at an unrealised loss greater than 1.5% of your balance. This is a soft breach: your open trades are closed and your payout share is temporarily capped, but the account stays active. A repeat breach escalates to a hard breach.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Which strategies and tools are allowed?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Discretionary and EA-assisted trading are welcome. Prohibited are high-frequency / latency or arbitrage exploits, tick-scalping under the minimum hold, grid and martingale risk-multiplying, and copy-trading or coordinated group trading across accounts.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">What leverage do I get?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Leverage is set per asset class: up to 1:100 on forex, 1:25 on indices and metals, 1:5 on commodities and 1:2 on crypto.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Is there an inactivity rule?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Accounts must show trading activity at least once every 30 calendar days. Past that window the account is placed on hold until you trade again — no positions are force-closed.</div></div>
+  </div>
+
+  <!-- EVALUATION -->
+  <div class="faq-section" id="fs-eval">
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">What is the difference between 1-Step, 2-Step, 3-Step and Instant?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">1-Step has a single 10% target; 2-Step splits it into 5% then 8%; 3-Step is 5%/5%/5%; Instant Funded skips evaluation and funds you from day one. All four share the 80% profit split, on-demand payouts and the same core risk rules.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">How do I pass a challenge?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Hit the profit target on each phase while staying within the daily-loss and overall-loss limits. Once the final phase is certified we provision your funded account, usually within 24 hours.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">How is the profit target measured?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">The target is balance-based against the starting balance of the phase and is checked on closed positions only — no open or pending trades when the phase is validated.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">How long until I get funded after passing?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Funded credentials are issued automatically once the final phase certifies — usually within 24 hours. There is no contract to sign, and KYC is handled later, at your first payout.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Is the evaluation fee refunded?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">No. The evaluation fee is a one-time, non-refundable charge for access to the program — it is not a deposit. If you do not pass, you can re-purchase or take a reset at a reduced fee.</div></div>
+  </div>
+
+  <!-- PAYOUTS -->
+  <div class="faq-section" id="fs-payouts">
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">What is the profit split?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">You keep 80% of the profit on funded accounts. The split is the same across every program.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">How do payouts work?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Payouts are on-demand — request one anytime your account clears the readiness gates: KYC done, at least 3 profitable days, the program's minimum net profit met, no open positions and the risk engine clear. Approved payouts go out in crypto, usually within 1–3 business days.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">What counts as a profitable day, and how many do I need?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">A profitable day is one where your net closed P&L is at least 0.5% of your starting balance. You need 3 such days on the account before a payout is released.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Is there a minimum payout amount?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Yes — the minimum net (trader-received) payout is $50. Below that, the request button stays disabled.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Do I need to submit KYC, and when?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">KYC is required before your first payout, not before you start trading. You will need a government-issued photo ID and a recent proof of address; verification typically completes within 24–48 hours.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Do I have to pay tax on my rewards?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Any tax owed is your responsibility under your local laws — Capiffy does not withhold tax or provide tax advice.</div></div>
+  </div>
+
+  <!-- BILLING -->
+  <div class="faq-section" id="fs-billing">
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">What payment methods do you accept?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Crypto only — USDT (TRC-20), BTC and ETH. Payouts go out the same way, in crypto, to the wallet address you set on each payout request.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">Are there any recurring fees?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">No. You pay a one-time fee for the challenge — no monthly charges, no data fees, no hidden costs. A reset, if you want one, is optional and discounted.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="fq(this)">What platform do I trade on?<span class="faq-q-ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></button><div class="faq-a">Capiffy runs its own web-based trade panel — nothing to download. It streams live market prices into your simulated account, with every risk limit shown in real time.</div></div>
+  </div>
+</section>
+
+<section class="cta-sec">
+  <div class="cta-box">
+    <h2>Still have <strong>questions?</strong></h2>
+    <p>Reach our team via email or live chat — we usually respond within 2 hours.</p>
+    <a class="btn-lg" href="#" onclick="goPage('contact');return false;">Contact support →</a>
+  </div>
+</section>
+</div>
+</div>
+
+<div class="page-view" id="page-contact" style="display:none;">
+<section class="page-hero">
+  <div class="sec-eye">Contact</div>
+  <h1>Get in <strong class="grad-text">touch.</strong></h1>
+  <p>We're a real team of traders. Reach us through whichever channel suits you — most questions answered within a couple of hours.</p>
+</section>
+
+<!-- CHANNELS -->
+<section style="padding-top:1rem;">
+  <div class="contact-grid">
+    <div class="contact-card">
+      <div class="cc-ic gold"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+      <h3>Email</h3>
+      <div class="cc-main">support@capiffy.com</div>
+      <p>Write to us for account issues, KYC requests, or anything that needs a paper trail. We answer every email — usually within a few hours during the trading week.</p>
+      <span class="cc-meta">Primary inbox</span>
+    </div>
+    <div class="contact-card">
+      <div class="cc-ic green"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <h3>Live chat</h3>
+      <div class="cc-main">Inside trader portal</div>
+      <p>The fastest way to reach us. A real human responds, not a bot, and your trading context loads alongside the message.</p>
+      <span class="cc-meta"><b>24/7</b> · ~5 min response</span>
+    </div>
+    <div class="contact-card">
+      <div class="cc-ic blue"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+      <h3>Telegram community</h3>
+      <div class="cc-main">@capiffy</div>
+      <p>Join other Capiffy traders for daily setups, announcements, and Q&A with the team. Casual tone — get a feel for the firm.</p>
+      <span class="cc-meta"><b>1.2K+</b> traders in channel</span>
+    </div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="alt-bg">
+  <div class="inner">
+    <div class="sec-head center">
+      <div class="sec-eye">Send a message</div>
+      <div class="sec-h">Drop us a <strong>line</strong></div>
+      <div class="sec-sub">The more context you give, the faster we can respond.</div>
+    </div>
+    <div class="form-card">
+      <div class="form-2">
+        <div class="form-row"><label>Name</label><input type="text" id="cName" placeholder="Your name"/></div>
+        <div class="form-row"><label>Email</label><input type="email" id="cEmail" placeholder="you@email.com"/></div>
+      </div>
+      <div class="form-row"><label>Topic</label><select id="cTopic"><option>General</option><option>Account</option><option>Affiliate</option><option>Payouts</option></select></div>
+      <div class="form-row"><label>Message</label><textarea id="cMsg" placeholder="How can we help?"></textarea></div>
+      <button class="form-btn" onclick="sendMsg()">Send message</button>
+    </div>
+  </div>
+</section>
+
+<!-- QUICK FAQ LINK -->
+<section class="cta-sec">
+  <div class="cta-box">
+    <h2>Have a <strong>quick question?</strong></h2>
+    <p>The answer might already be in our FAQ — it covers payouts, rules, KYC, and more.</p>
+    <a class="btn-lg" href="#" onclick="goPage('faq');return false;">Browse FAQ →</a>
+  </div>
+</section>
+</div>
+
+<div class="toast" id="toast"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Message sent! We'll be in touch soon.</span></div>
+</div>
+
+<div class="page-view" id="page-login" style="display:none;">
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo"><div class="nav-logo-mark">C</div><b>Capiffy</b></div>
+    <div class="auth-head">
+      <h1>Welcome back</h1>
+      <p>Sign in to access your trader dashboard</p>
+    </div>
+    <div class="auth-msg" id="loginMsg"></div>
+    <div class="auth-field">
+      <label>Email address</label>
+      <div class="auth-input-wrap">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <input type="email" id="loginEmail" placeholder="you@email.com"/>
+      </div>
+    </div>
+    <div class="auth-field">
+      <label>Password</label>
+      <div class="auth-input-wrap">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <input type="password" id="loginPass" placeholder="••••••••"/>
+      </div>
+    </div>
+    <div class="auth-row">
+      <label class="auth-check"><input type="checkbox"/> Remember me</label>
+      <span class="auth-link">Forgot password?</span>
+    </div>
+    <button class="auth-btn" onclick="doLogin()">Sign in →</button>
+    <div class="auth-divider">or continue with</div>
+    <div class="auth-social">
+      <button onclick="socialAuth('Google')"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> Google</button>
+      <button onclick="socialAuth('Telegram')"><svg viewBox="0 0 24 24" fill="#29A9EB"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Telegram</button>
+    </div>
+    <div class="auth-foot">
+      Don't have an account? <span class="auth-link" onclick="goPage('signup')">Create one</span>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+<div class="page-view" id="page-signup" style="display:none;">
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-logo"><div class="nav-logo-mark">C</div><b>Capiffy</b></div>
+    <div class="auth-head">
+      <h1>Create your account</h1>
+      <p>Start trading in under 60 seconds</p>
+    </div>
+    <div class="auth-perks">
+      <span class="auth-perk">✓ No KYC to start</span>
+      <span class="auth-perk">✓ Instant access</span>
+      <span class="auth-perk">✓ Free to join</span>
+    </div>
+    <div class="auth-msg" id="signupMsg"></div>
+    <div class="auth-2">
+      <div class="auth-field">
+        <label>First name</label>
+        <div class="auth-input-wrap">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input type="text" id="suFirst" placeholder="John"/>
+        </div>
+      </div>
+      <div class="auth-field">
+        <label>Last name</label>
+        <div class="auth-input-wrap">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <input type="text" id="suLast" placeholder="Doe"/>
+        </div>
+      </div>
+    </div>
+    <div class="auth-field">
+      <label>Email address</label>
+      <div class="auth-input-wrap">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <input type="email" id="suEmail" placeholder="you@email.com"/>
+      </div>
+    </div>
+    <div class="auth-field">
+      <label>Country</label>
+      <div class="auth-input-wrap">
+        <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <select id="suCountry">
+          <option value="">Select your country</option>
+          <option>Pakistan</option><option>India</option><option>United Arab Emirates</option>
+          <option>United Kingdom</option><option>United States</option><option>Nigeria</option>
+          <option>South Africa</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+    <div class="auth-field">
+      <label>Password</label>
+      <div class="auth-input-wrap">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <input type="password" id="suPass" placeholder="Create a strong password"/>
+      </div>
+    </div>
+    <div class="auth-check-row">
+      <input type="checkbox" id="suTerms"/>
+      <span>I agree to the <span class="auth-link">Terms of Service</span> and <span class="auth-link">Privacy Policy</span>, and confirm I am 18 or older.</span>
+    </div>
+    <button class="auth-btn" onclick="doSignup()">Create account →</button>
+    <div class="auth-divider">or sign up with</div>
+    <div class="auth-social">
+      <button onclick="socialAuth('Google')"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg> Google</button>
+      <button onclick="socialAuth('Telegram')"><svg viewBox="0 0 24 24" fill="#29A9EB"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Telegram</button>
+    </div>
+    <div class="auth-foot">
+      Already have an account? <span class="auth-link" onclick="goPage('login')">Sign in</span>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+
+</div>
+
+
+<footer>
+  <div class="footer-grid">
+    <div class="f-brand">
+      <div class="f-brand-logo"><div class="nav-logo-mark">C</div><b>Capiffy</b></div>
+      <p>The trading desk built for traders. Real markets, fast payouts, no paperwork at the door.</p>
+      <div class="f-social">
+        <a href="#" title="Telegram"><svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></a>
+        <a href="#" title="X"><svg viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.1L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2l-13-17.2H6.4l11.2 17.2z"/></svg></a>
+        <a href="#" title="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.3a6.5 6.5 0 100 13 6.5 6.5 0 000-13zm0 10.7a4.2 4.2 0 110-8.4 4.2 4.2 0 010 8.4zm6.8-11a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg></a>
+        <a href="#" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h4>Trade</h4>
+      <a href="#" onclick="goPage('programs');return false;">Programs</a>
+      <a href="#" onclick="goPage('how');return false;">How it works</a>
+      <a href="#" onclick="goPage('rules');return false;">Trading rules</a>
+      <a href="#" onclick="goPage('faq');return false;">FAQ</a>
+    </div>
+    <div class="f-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#" onclick="goPage('affiliates');return false;">Affiliate program</a>
+      <a href="#" onclick="goPage('contact');return false;">Contact</a>
+    </div>
+    <div class="f-col">
+      <h4>Legal</h4>
+      <a href="#">Terms</a>
+      <a href="#">Privacy</a>
+      <a href="#">Refund policy</a>
+      <a href="#">Risk disclosure</a>
+      <a href="#">AML</a>
+    </div>
+    <div class="f-col">
+      <h4>Get started</h4>
+      <a href="#" onclick="goPage('login');return false;">Sign in</a>
+      <a href="#" onclick="goPage('signup');return false;">Register</a>
+      <a href="#" onclick="goPage('contact');return false;">Support</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Capiffy. All rights reserved. Built for traders.</p>
+    <p>Crypto payouts · No KYC to start · 80% profit split</p>
+  </div>
+  <p class="risk-note">Risk warning: Capiffy provides simulated trading evaluations and funded simulated accounts — no real capital is traded and orders are not executed in the live market. The evaluation fee is the only amount you place at risk. Trading carries substantial risk of loss and is not suitable for everyone; past performance is not indicative of future results.</p>
+</footer>
+
+
+<script>
+
+function buildTicker(){
+  var items=[
+    ['EUR/USD','1.0824','+0.18%','up'],['BTC/USD','64,210','+1.42%','up'],['XAU/USD','2,418','-0.21%','dn'],
+    ['NAS100','20,184','+0.74%','up'],['GBP/USD','1.2710','+0.05%','up'],['USD/JPY','156.41','-0.12%','dn'],
+    ['ETH/USD','3,442','+2.04%','up'],['SPX500','5,418','+0.33%','up'],['GBP/JPY','198.62','-0.05%','dn'],
+    ['XAG/USD','29.84','+0.38%','up']
+  ];
+  var one=items.map(function(i){return '<div class="ticker-item"><span class="pr">'+i[0]+'</span> '+i[1]+' <span class="'+i[3]+'">'+i[2]+'</span></div>';}).join('');
+  document.getElementById('ticker-mount').outerHTML='<div class="ticker"><div class="ticker-track">'+one+one+'</div></div>';
+}
+
+
+
+function showPlan(id,btn){
+  document.querySelectorAll('.plans-wrap').forEach(p=>p.classList.remove('show'));
+  document.querySelectorAll('.prog-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('pl-'+id).classList.add('show');
+  btn.classList.add('active');
+}
+
+
+
+
+function showRule(id,btn){
+  document.querySelectorAll('.rule-content').forEach(r=>r.classList.remove('show'));
+  document.querySelectorAll('.rule-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('rc-'+id).classList.add('show');
+  btn.classList.add('active');
+}
+
+
+function showFaq(id,btn){
+  document.querySelectorAll('.faq-section').forEach(s=>s.classList.remove('show'));
+  document.querySelectorAll('.faq-cat').forEach(c=>c.classList.remove('active'));
+  document.getElementById('fs-'+id).classList.add('show');
+  btn.classList.add('active');
+}
+function fq(btn){
+  const item=btn.parentElement;
+  item.classList.toggle('open');
+}
+
+
+function sendMsg(){
+  const name=document.getElementById('cName').value.trim();
+  const email=document.getElementById('cEmail').value.trim();
+  const msg=document.getElementById('cMsg').value.trim();
+  if(!name||!email||!msg){ alert('Please fill in name, email, and message.'); return; }
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3000);
+  document.getElementById('cName').value='';
+  document.getElementById('cEmail').value='';
+  document.getElementById('cMsg').value='';
+}
+
+
+function doLogin(){
+  var email=document.getElementById('loginEmail').value.trim();
+  var pass=document.getElementById('loginPass').value.trim();
+  var msg=document.getElementById('loginMsg');
+  if(!email||!pass){
+    msg.className='auth-msg error show';
+    msg.textContent='Please enter your email and password.';
+    return;
+  }
+  msg.className='auth-msg success show';
+  msg.textContent='Signing you in... (connect this to your CRM login)';
+}
+
+
+
+function doSignup(){
+  var first=document.getElementById('suFirst').value.trim();
+  var email=document.getElementById('suEmail').value.trim();
+  var pass=document.getElementById('suPass').value.trim();
+  var country=document.getElementById('suCountry').value;
+  var terms=document.getElementById('suTerms').checked;
+  var msg=document.getElementById('signupMsg');
+  if(!first||!email||!pass||!country){
+    msg.className='auth-msg error show';
+    msg.textContent='Please fill in all fields.';
+    return;
+  }
+  if(!terms){
+    msg.className='auth-msg error show';
+    msg.textContent='Please agree to the terms to continue.';
+    return;
+  }
+  msg.className='auth-msg success show';
+  msg.textContent='Account created! Redirecting... (connect this to your CRM signup)';
+}
+function socialAuth(p){
+  var loginActive=document.getElementById('page-login').style.display!=='none';
+  var msg=document.getElementById(loginActive?'loginMsg':'signupMsg');
+  msg.className='auth-msg success show';
+  msg.textContent='Continue with '+p+'... (connect this to your CRM)';
+}
+
+
+function goPage(key){
+  var views=document.querySelectorAll('.page-view');
+  for(var i=0;i<views.length;i++){ views[i].style.display='none'; }
+  var target=document.getElementById('page-'+key);
+  if(target){ target.style.display='block'; }
+  var navs=document.querySelectorAll('[data-nav]');
+  for(var j=0;j<navs.length;j++){
+    if(navs[j].getAttribute('data-nav')===key){ navs[j].classList.add('active'); }
+    else { navs[j].classList.remove('active'); }
+  }
+  var nl=document.getElementById('navLinks');
+  if(nl){ nl.classList.remove('open'); }
+  window.scrollTo(0,0);
+}
+document.addEventListener('DOMContentLoaded',function(){
+  buildTicker();
+  goPage('home');
+});
+
+</script>
+</body>
+</html>
